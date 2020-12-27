@@ -152,3 +152,4 @@ def long_number_format(num):
         else:
             return '%.3f%s' % (num, ['', ' K', ' M', ' B', ' T', ' P'][magnitude])            
     return num
+
