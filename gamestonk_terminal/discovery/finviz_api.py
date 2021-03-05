@@ -44,4 +44,3 @@ def map_sp500(l_args):
     )
     print("")
 
-
