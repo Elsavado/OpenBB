@@ -76,4 +76,3 @@ def find_tickers(submission):
 
     return l_tickers_found
 
-
