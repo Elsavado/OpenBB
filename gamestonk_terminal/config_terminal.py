@@ -25,3 +25,6 @@ API_TWITTER_BEARER_TOKEN = os.getenv("GT_API_TWITTER_BEARER_TOKEN") or "REPLACE_
 
 USE_COLOR = True
 
+# Enable Prediction features
+ENABLE_PREDICT = False
+
