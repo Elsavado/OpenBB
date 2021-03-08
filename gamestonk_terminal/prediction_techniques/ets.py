@@ -303,3 +303,4 @@ def get_exponential_smoothing_model(data, trend, seasonal, seasonal_periods):
             )
 
     return model, title
+
