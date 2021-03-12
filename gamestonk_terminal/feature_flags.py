@@ -7,3 +7,4 @@ USE_PROMPT_TOOLKIT = os.getenv("GTFF_USE_PROMPT_TOOLKIT") or False
 
 # Enable Prediction features
 ENABLE_PREDICT = os.getenv("GTFF_ENABLE_PREDICT") or False
+
