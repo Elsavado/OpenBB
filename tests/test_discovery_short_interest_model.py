@@ -52,3 +52,4 @@ class TestDiscoveryShortInterestApi:
             df_low_float.to_csv().replace("\r\n", "\n"),
             expected_result.replace("\r\n", "\n"),
         )
+
