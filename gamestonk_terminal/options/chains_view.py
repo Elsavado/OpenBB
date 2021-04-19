@@ -220,4 +220,3 @@ def display_chains(symbol: str, expiry: str, other_args: List[str]):
         print("")
         return
 
-
