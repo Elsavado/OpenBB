@@ -46,3 +46,6 @@ TRADIER_TOKEN = os.getenv("GT_TRADIER_TOKEN") or "REPLACE_ME"
 WEBDRIVER_TO_USE = "chrome"
 PATH_TO_SELENIUM_DRIVER = None  # Replace with "PATH"
 
+# https://coinmarketcap.com/api/
+COINMARKETCAP_KEY = os.getenv("GT_CMC_API_KEY") or "REPLACE_ME"
+
