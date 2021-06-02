@@ -12,4 +12,5 @@ dependencies:
   - cvxpy=1.1.12
   - jupyter_client=6.1.12
   - pytest
+  - black=21.5b2
 
