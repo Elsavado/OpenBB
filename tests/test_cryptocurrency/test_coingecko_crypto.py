@@ -42,7 +42,6 @@ class TestCoinGeckoAPI(TestCase):
         """
         Mock load function through get_coin_market_chart_by_id.
         Mock returns a dict saved as .json
-
         """
         self.assertEqual(self.coin.coin_symbol, "bitcoin")
         self.assertIsInstance(self.coin, Coin)
@@ -334,4 +333,3 @@ class TestCoinGeckoAPI(TestCase):
         ov_pycoingecko_view.global_defi_info([])
 
     # TODO: Re-add tests for coin_list and find
-
