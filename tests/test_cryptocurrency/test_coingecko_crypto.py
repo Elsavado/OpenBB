@@ -333,3 +333,4 @@ class TestCoinGeckoAPI(TestCase):
         ov_pycoingecko_view.global_defi_info([])
 
     # TODO: Re-add tests for coin_list and find
+
