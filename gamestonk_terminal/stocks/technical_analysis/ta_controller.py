@@ -734,6 +734,7 @@ Custom:
             # Daily
             if self.interval == "1440min":
                 print("VWAP should be used with intraday data. \n")
+                return
 
             overlap_view.view_vwap(
                 s_ticker=self.ticker,
