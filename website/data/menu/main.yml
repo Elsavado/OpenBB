@@ -662,6 +662,8 @@ main:
       - name: overview
         ref: "/cryptocurrency/overview"
         sub:
+          - name: btcrb
+            ref: "/cryptocurrency/overview/btcrb"
           - name: cgglobal
             ref: "/cryptocurrency/overview/cgglobal"
           - name: cgnews
@@ -1092,3 +1094,4 @@ main:
             ref: "/alternative/covid/cases"
           - name: rates
             ref: "/alternative/covid/rates"
+
