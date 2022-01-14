@@ -1,8 +1,8 @@
 ```
-usage: tvl [-l N] [--export {csv,json,xlsx}] [-h]
+usage: stvl [-l N] [--export {csv,json,xlsx}] [-h]
 ```
 
-Displays historical values of the total sum of TVLs from all listed protocols.
+Displays historical values of the total sum of TVLs from all listed dApps.
 [Source: https://docs.llama.fi/api]
 
 ```
