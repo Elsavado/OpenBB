@@ -774,6 +774,10 @@ main:
       - name: onchain
         ref: "/cryptocurrency/onchain"
         sub:
+          - name: btccp
+            ref: "/cryptocurrency/onchain/btccp"
+          - name: btcct
+            ref: "/cryptocurrency/onchain/btcct"
           - name: gwei
             ref: "/cryptocurrency/onchain/gwei"
           - name: hr
@@ -1222,3 +1226,4 @@ main:
             ref: "/common/prediction_techniques/conv1d"
           - name: mc
             ref: "/common/prediction_techniques/mc"
+
