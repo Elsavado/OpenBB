@@ -2,7 +2,7 @@
 usage: compare [-e NAMES] [--export {csv,json,xlsx}] [-h]
 ```
 
-Compare stats of selected ETFs
+Compare the fundamentals of multiple ETFs.
 
 ```
 optional arguments:
@@ -13,4 +13,3 @@ optional arguments:
   -h, --help            show this help message (default: False)
 ```
 <img size="1400" alt="Feature Screenshot - compare" src="https://user-images.githubusercontent.com/85772166/142043975-65a7da44-a3db-47fb-89d4-62ab4d49b444.png">
-
