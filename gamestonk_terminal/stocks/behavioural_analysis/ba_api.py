@@ -58,4 +58,11 @@ from gamestonk_terminal.common.behavioural_analysis.finbrain_view import (
 from gamestonk_terminal.common.behavioural_analysis.finnhub_view import (
     display_sentiment_stats as stats,
 )
+from gamestonk_terminal.common.behavioural_analysis.sentimentinvestor_view import (
+    display_historical as hist,
+)
+
+from gamestonk_terminal.common.behavioural_analysis.sentimentinvestor_view import (
+    display_trending as trend,
+)
 
