@@ -11,3 +11,18 @@ optional arguments:
   -h, --help            show this help message (default: False)
 ```
 
+Example:
+```
+2022 Feb 15, 07:49 (✨) /crypto/dd/ $ web
+            Websites for Loaded Coin
+┌────────────────────┬──────────────────────────┐
+│ Metric             │ Value                    │
+├────────────────────┼──────────────────────────┤
+│ Homepage           │ http://www.bitcoin.org   │
+├────────────────────┼──────────────────────────┤
+│ Official Forum Url │ https://bitcointalk.org/ │
+├────────────────────┼──────────────────────────┤
+│ Announcement Url   │                          │
+└────────────────────┴──────────────────────────┘
+```
+
