@@ -45,3 +45,13 @@ def test_get_shareholders(recorder):
 
     recorder.capture_list(result_list)
 
+
+@pytest.mark.vcr
+def test_get_mktcap(recorder):
+    df_mktcap, currency = yahoo_finance_model.get_mktcap(
+        ticker="AAPL",
+    )
+    result_list = [df_mktcap, currency]
+
+    recorder.capture_list(result_list)
+
