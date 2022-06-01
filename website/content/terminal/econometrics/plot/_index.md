@@ -20,12 +20,14 @@ optional arguments:
 
 Example:
 ```
-2022 Feb 28, 04:37 (✨) /econometrics/ $ load macrodata us_macro
+2022 Jun 01, 06:45 (🦋) /econometrics/ $ load macrodata -a us_macro
 
-2022 Feb 28, 04:38 (✨) /econometrics/ $ index us_macro year -d
+2022 Jun 01, 06:45 (🦋) /econometrics/ $ index us_macro -i year -d
+Successfully updated 'us_macro' index to be 'year'
 
-2022 Feb 28, 04:38 (✨) /econometrics/ $ show us_macro
-                                                               us_macro
+2022 Jun 01, 06:46 (🦋) /econometrics/ $ show us_macro
+
+                                               Dataset us_macro | Showing 10 of 203 rows                                               
 ┏━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━┳━━━━━━━━┳━━━━━━━━━━┳━━━━━━━┳━━━━━━━━┳━━━━━━━┳━━━━━━━━━┓
 ┃        ┃ quarter ┃ realgdp ┃ realcons ┃ realinv ┃ realgovt ┃ realdpi ┃ cpi   ┃ m1     ┃ tbilrate ┃ unemp ┃ pop    ┃ infl  ┃ realint ┃
 ┡━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━╇━━━━━━━━╇━━━━━━━━━━╇━━━━━━━╇━━━━━━━━╇━━━━━━━╇━━━━━━━━━┩
@@ -50,7 +52,7 @@ Example:
 │ 1961.0 │ 2.00    │ 2872.01 │ 1814.30  │ 286.25  │ 480.33   │ 2014.40 │ 29.92 │ 142.90 │ 2.29     │ 7.00  │ 183.69 │ 1.47  │ 0.81    │
 └────────┴─────────┴─────────┴──────────┴─────────┴──────────┴─────────┴───────┴────────┴──────────┴───────┴────────┴───────┴─────────┘
 
-2022 Feb 28, 04:38 (✨) /econometrics/ $ plot unemp-us_macro
+2022 Jun 01, 06:44 (🦋) /econometrics/ $ plot us_macro.unemp
 ```
 ![unemp_data_us](https://user-images.githubusercontent.com/46355364/156058283-3888c6a8-a9a7-41c6-a091-b94b7946679b.png)
 

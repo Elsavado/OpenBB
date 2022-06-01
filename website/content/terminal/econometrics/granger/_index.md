@@ -20,19 +20,23 @@ optional arguments:ols
 
 Example:
 ```
-2022 Feb 24, 05:54 (✨) /econometrics/ $ granger adj_close-msft adj_close-aapl
-Granger Causality Test [Y: adj_close | X: adj_close | Lags: 3]
-┏━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━┳━━━━━━━━┳━━━━━━┓
-┃              ┃ F-test ┃ P-value ┃ Count  ┃ Lags ┃
-┡━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━╇━━━━━━━━╇━━━━━━┩
-│ ssr_ftest    │ 2.13   │ 0.09    │ 749.00 │ 3.00 │
-├──────────────┼────────┼─────────┼────────┼──────┤
-│ ssr_chi2test │ 6.46   │ 0.09    │ -      │ 3    │
-├──────────────┼────────┼─────────┼────────┼──────┤
-│ lrtest       │ 6.43   │ 0.09    │ -      │ 3    │
-├──────────────┼────────┼─────────┼────────┼──────┤
-│ params_ftest │ 2.13   │ 0.09    │ 749.00 │ 3.00 │
-└──────────────┴────────┴─────────┴────────┴──────┘
-As the p-value of the F-test is 0.095, we can not reject the null hypothesis at the 0.05 confidence level.
+2022 Jun 01, 06:35 (🦋) /econometrics/ $ load strikes
+
+2022 Jun 01, 06:36 (🦋) /econometrics/ $ granger strikes.duration,strikes.iprod
+
+Granger Causality Test [Y: strikes.duration | X: strikes.iprod | Lags: 3]
+┏━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━┳━━━━━━━┳━━━━━━┓
+┃              ┃ F-test ┃ P-value ┃ Count ┃ Lags ┃
+┡━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━╇━━━━━━━╇━━━━━━┩
+│ ssr_ftest    │ 0.81   │ 0.49    │ 52.00 │ 3.00 │
+├──────────────┼────────┼─────────┼───────┼──────┤
+│ ssr_chi2test │ 2.75   │ 0.43    │ -     │ 3    │
+├──────────────┼────────┼─────────┼───────┼──────┤
+│ lrtest       │ 2.69   │ 0.44    │ -     │ 3    │
+├──────────────┼────────┼─────────┼───────┼──────┤
+│ params_ftest │ 0.81   │ 0.49    │ 52.00 │ 3.00 │
+└──────────────┴────────┴─────────┴───────┴──────┘
+
+As the p-value of the F-test is 0.495, we can not reject the null hypothesis at the 0.05 confidence level.
 ```
 
