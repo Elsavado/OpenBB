@@ -1,6 +1,6 @@
 ```
 usage: mktcap [-p HISTORIC_PERIOD] [-s START_PERIOD] [-e END_PERIOD] [-lr]
-              [-f {d,w,m}] [-mn MAX_NAN] [-th THRESHOLD_VALUE]
+              [--freq {d,w,m}] [-mn MAX_NAN] [-th THRESHOLD_VALUE]
               [-mt NAN_FILL_METHOD]
               [-rm {MV,MAD,MSV,FLPM,SLPM,CVaR,EVaR,WR,ADD,UCI,CDaR,EDaR,MDD}]
               [-r RISK_FREE] [-a SIGNIFICANCE_LEVEL] [-v LONG_ALLOCATION]
@@ -28,7 +28,7 @@ optional arguments:
                         MM-DD' format (default: )
   -lr, --log-returns    If use logarithmic or arithmetic returns to calculate
                         returns (default: False)
-  -f {d,w,m}, --freq {d,w,m}
+  --freq {d,w,m}
                         Frequency used to calculate returns. Possible values
                         are: 'd': for daily returns 'w': for weekly returns
                         'm': for monthly returns (default: d)
@@ -80,7 +80,7 @@ Example:
 
  [3 Years] Weighted Portfolio based on marketCap
 
-     Weights      
+     Weights
 ┏━━━━━━┳━━━━━━━━━┓
 ┃      ┃ Value   ┃
 ┡━━━━━━╇━━━━━━━━━┩
@@ -103,3 +103,4 @@ Annual (by 252) expected return: 47.78%
 Annual (by √252) volatility: 30.44%
 Sharpe ratio: 1.5636
 ```
+
