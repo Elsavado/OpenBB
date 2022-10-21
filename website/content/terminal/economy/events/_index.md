@@ -1,47 +1,71 @@
 ```
-usage: events [-c COUNTRY [COUNTRY ...]] [-i {high,medium,low,all}] [--cat {employment,credit,balance,economic_activity,central_banks,bonds,inflation,confidence_index}]
-              [-s START_DATE] [-e END_DATE] [-h] [--export EXPORT] [--raw] [-l LIMIT]
-```
-Economic calendar. If no start or end dates, default is the current day high importance events.
+usage: events [-c COUNTRY] [-s START_DATE] [-e END_DATE] [-d SPEC_DATE] [-i {high,medium,low,all}]
+              [--categories {employment,credit,balance,economic_activity,central_banks,bonds,inflation,confidence_index}] [-h] [--export EXPORT] [--raw] [-l LIMIT]
+              [--source {Nasdaq,Investing}]
 
+Economic calendar. If no start or end dates, default is the current day.
+
+Note that using the Nasdaq flag is preferred due to issues with the investing.com api endpoints.
 ```
 optional arguments:
-  -c COUNTRY [COUNTRY ...], --country COUNTRY [COUNTRY ...]
-                        Display calendar for specific country. (default: united states)
-  -i {high,medium,low,all}, --importances {high,medium,low,all}
-                        Event importance classified as high, medium, low or all. (default: all)
-  -cat {employment,credit,balance,economic activity,central banks,bonds,inflation,confidence index} [{employment,credit,balance,economic activity,central banks,bonds,inflation,confidence index} ...], --categories {employment,credit,balance,economic activity,central banks,bonds,inflation,confidence index} [{employment,credit,balance,economic activity,central banks,bonds,inflation,confidence index} ...]
-                        Event category. (default: None)
-  -s START_DATE, --start_date START_DATE
-                        The start date of the data (format: YEAR-MONTH-DAY, i.e. 2010-12-31) (default: None)
-  -e END_DATE, --end_date END_DATE
-                        The start date of the data (format: YEAR-MONTH-DAY, i.e. 2010-12-31) (default: None)
+  -c COUNTRY, --country COUNTRY
+                        Display calendar for specific country. Single countries should be separated with commas.(default: )
+  -s START_DATE, --start START_DATE
+                        The start date of the data (format: YEAR-MONTH-DAY, i.e. 2010-12-31) (default: 2022-10-20)
+  -e END_DATE, --end END_DATE
+                        The start date of the data (format: YEAR-MONTH-DAY, i.e. 2010-12-31) (default: 2022-10-20)
+  -d SPEC_DATE, --date SPEC_DATE
+                        Get a specific date for events. Overrides start and end dates. (default: None)
+  -i {high,medium,low,all}, --importance {high,medium,low,all}
+                        [Investing only] Event importance classified as high, medium, low or all. (default: None)
+  --categories {employment,credit,balance,economic_activity,central_banks,bonds,inflation,confidence_index}
+                        [INVESTING source only] Event category. (default: None)
   -h, --help            show this help message (default: False)
   --export EXPORT       Export raw data into csv, json, xlsx (default: )
   --raw                 Flag to display raw data (default: False)
   -l LIMIT, --limit LIMIT
-                        Number of entries to show in data. (default: 100)  
+                        Number of entries to show in data. (default: 100)
+  --source {Nasdaq,Investing}
+                        Data source to select from (default: Nasdaq)
 ```
 
 Example:
 ```
-2022 Aug 08, 09:41 (🦋) /economy/ $ events -c united states -i medium --cat inflation -s 2022-06-15 -e 2022-07-01
+2022 Oct 20, 15:19 (🦋) /economy/ $ events -c united_kingdom,spain -s 2022-10-20 -e 2022-11-05 -l 15
 
-                                   United States economic calendar (GMT +1:00)
-┏━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┓
-┃ Date       ┃ Time  ┃ Currency ┃ Importance ┃ Event                             ┃ Actual ┃ Forecast ┃ Previous ┃
-┡━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━┩
-│ 2022-06-15 │ 14:30 │ USD      │ Medium     │ Export Price Index (MoM)  (May)   │ 2.8%   │ 1.3%     │ 0.8%     │
-├────────────┼───────┼──────────┼────────────┼───────────────────────────────────┼────────┼──────────┼──────────┤
-│ 2022-06-15 │ 14:30 │ USD      │ Medium     │ Import Price Index (MoM)  (May)   │ 0.6%   │ 1.1%     │ 0.4%     │
-├────────────┼───────┼──────────┼────────────┼───────────────────────────────────┼────────┼──────────┼──────────┤
-│ 2022-06-29 │ 14:30 │ USD      │ Medium     │ GDP Price Index (QoQ)  (Q1)       │ 8.3%   │ 8.1%     │ 8.1%     │
-├────────────┼───────┼──────────┼────────────┼───────────────────────────────────┼────────┼──────────┼──────────┤
-│ 2022-06-30 │ 14:30 │ USD      │ Medium     │ Core PCE Price Index (YoY)  (May) │ 4.7%   │ 4.8%     │ 4.9%     │
-├────────────┼───────┼──────────┼────────────┼───────────────────────────────────┼────────┼──────────┼──────────┤
-│ 2022-06-30 │ 14:30 │ USD      │ Medium     │ PCE Price index (YoY)  (May)      │ 6.3    │          │ 6.3      │
-├────────────┼───────┼──────────┼────────────┼───────────────────────────────────┼────────┼──────────┼──────────┤
-│ 2022-06-30 │ 14:30 │ USD      │ Medium     │ PCE price index (MoM)  (May)      │ 0.6%   │          │ 0.2%     │
-└────────────┴───────┴──────────┴────────────┴───────────────────────────────────┴────────┴──────────┴──────────┘
+                                                Economic Calendar
+┏━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━┓
+┃ Time (GMT) ┃ Country        ┃ Event                              ┃ actual ┃ consensus ┃ previous ┃ Date       ┃
+┡━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━┩
+│ 04:40      │ Spain          │ Spanish 3-Year Bonos Auction       │ 2.663% │ -         │ 1.416%   │ 2022-10-20 │
+├────────────┼────────────────┼────────────────────────────────────┼────────┼───────────┼──────────┼────────────┤
+│ 04:40      │ Spain          │ Spanish 7-Year Obligacion Auction  │ 3.247% │ -         │ 1.550%   │ 2022-10-20 │
+├────────────┼────────────────┼────────────────────────────────────┼────────┼───────────┼──────────┼────────────┤
+│ 19:01      │ United Kingdom │ GfK Consumer Confidence            │ -      │ -52       │ -49      │ 2022-10-20 │
+├────────────┼────────────────┼────────────────────────────────────┼────────┼───────────┼──────────┼────────────┤
+│ 02:00      │ United Kingdom │ Core Retail Sales                  │ -      │ -0.3%     │ -1.6%    │ 2022-10-21 │
+├────────────┼────────────────┼────────────────────────────────────┼────────┼───────────┼──────────┼────────────┤
+│ 02:00      │ United Kingdom │ Core Retail Sales                  │ -      │ -4.1%     │ -5.0%    │ 2022-10-21 │
+├────────────┼────────────────┼────────────────────────────────────┼────────┼───────────┼──────────┼────────────┤
+│ 02:00      │ United Kingdom │ Public Sector Net Borrowing        │ -      │ 12.30B    │ 11.06B   │ 2022-10-21 │
+├────────────┼────────────────┼────────────────────────────────────┼────────┼───────────┼──────────┼────────────┤
+│ 02:00      │ United Kingdom │ Public Sector Net Cash Requirement │ -      │ -         │ 5.321B   │ 2022-10-21 │
+├────────────┼────────────────┼────────────────────────────────────┼────────┼───────────┼──────────┼────────────┤
+│ 02:00      │ United Kingdom │ Retail Sales                       │ -      │ -5.0%     │ -5.4%    │ 2022-10-21 │
+├────────────┼────────────────┼────────────────────────────────────┼────────┼───────────┼──────────┼────────────┤
+│ 02:00      │ United Kingdom │ Retail Sales                       │ -      │ -0.5%     │ -1.6%    │ 2022-10-21 │
+├────────────┼────────────────┼────────────────────────────────────┼────────┼───────────┼──────────┼────────────┤
+│ 04:30      │ United Kingdom │ BoE Consumer Credit                │ -      │ -         │ 1.077B   │ 2022-10-21 │
+├────────────┼────────────────┼────────────────────────────────────┼────────┼───────────┼──────────┼────────────┤
+│ 04:30      │ United Kingdom │ M4 Money Supply                    │ -      │ -         │ -0.2%    │ 2022-10-21 │
+├────────────┼────────────────┼────────────────────────────────────┼────────┼───────────┼──────────┼────────────┤
+│ 04:30      │ United Kingdom │ Mortgage Approvals                 │ -      │ 62.00K    │ 74.34K   │ 2022-10-21 │
+├────────────┼────────────────┼────────────────────────────────────┼────────┼───────────┼──────────┼────────────┤
+│ 04:30      │ United Kingdom │ Mortgage Lending                   │ -      │ 4.90B     │ 6.14B    │ 2022-10-21 │
+├────────────┼────────────────┼────────────────────────────────────┼────────┼───────────┼──────────┼────────────┤
+│ 15:30      │ United Kingdom │ CFTC GBP speculative net positions │ -      │ -         │ -39.2K   │ 2022-10-21 │
+├────────────┼────────────────┼────────────────────────────────────┼────────┼───────────┼──────────┼────────────┤
+│ 14:00      │ United Kingdom │ BoE MPC Member Mann                │ -      │ -         │ -        │ 2022-10-22 │
+└────────────┴────────────────┴────────────────────────────────────┴────────┴───────────┴──────────┴────────────┘
 ```
 
