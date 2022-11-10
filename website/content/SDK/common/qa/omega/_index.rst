@@ -35,7 +35,7 @@ common.qa.omega(
         annualized target return threshold start of plotted threshold range
     threshold_end: float
         annualized target return threshold end of plotted threshold range
-    chart: *bool*
+    chart: bool
        Flag to display chart
 
 
@@ -70,7 +70,7 @@ common.qa.omega(
         annualized target return threshold start of plotted threshold range
     threshold_end: float
         annualized target return threshold end of plotted threshold range
-    chart: *bool*
+    chart: bool
        Flag to display chart
 
 
