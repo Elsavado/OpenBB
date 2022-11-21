@@ -11,7 +11,8 @@ optional arguments:
 ```
 
 Example:
+
 ```
-2022 Feb 24, 04:37 (✨) /econometrics/ $ remove thesis
+2022 Feb 24, 04:37 (🦋) /econometrics/ $ remove thesis
 ```
 
