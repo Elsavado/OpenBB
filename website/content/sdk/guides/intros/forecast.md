@@ -586,4 +586,3 @@ Help on Operation in module openbb_terminal.core.library.operation:
     external_axes: Optional[List[plt.axes]]
         External axes to plot on
 ```
-

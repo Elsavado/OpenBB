@@ -10,7 +10,7 @@ description: OpenBB Terminal Function
 ### Usage
 
 ```python
-usage: paexport -s START [-e END] [-c CURRENCY]
+paexport -s START [-e END] [-c CURRENCY]
 ```
 
 ---
@@ -22,6 +22,6 @@ usage: paexport -s START [-e END] [-c CURRENCY]
 | start | Start date. | None | False | None |
 | end | End date. | datetime.now() | True | None |
 | currency | Used currency. | USD | True | None |
----
 
+---
 

@@ -33,4 +33,13 @@ openbb.keys.news(key: str, persist: bool = False, show_output: bool = False)
 | str | Status of key set |
 ---
 
+## Examples
+
+```python
+from openbb_terminal.sdk import openbb
+openbb.keys.news(key="example_key")
+```
+
+---
+
 

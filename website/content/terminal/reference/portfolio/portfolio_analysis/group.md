@@ -10,7 +10,7 @@ Displays portfolio grouped by a given column
 ### Usage
 
 ```python
-usage: group [-g {}] [-a]
+group [-g {}] [-a]
 ```
 
 ---
@@ -21,6 +21,6 @@ usage: group [-g {}] [-a]
 | ---- | ----------- | ------- | -------- | ------- |
 | group | Column to group by | Ticker | True | Index([], dtype='object') |
 | allocation | Add allocation column in % to dataframe | False | True | None |
----
 
+---
 
