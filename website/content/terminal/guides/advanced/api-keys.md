@@ -1,6 +1,6 @@
 ---
 title: Set API keys
-sidebar_position: 3
+sidebar_position: 1
 ---
 Within the `keys` menu you can define your, often free, API key from various platforms like Alpha Vantage, FRED, IEX, Twitter, DeGiro, Binance and Coinglass. API keys are in essence a set of random characters that is unique to you.
 
@@ -45,3 +45,4 @@ To figure out where you can obtain the API key, you can enter the command (e.g. 
 | santiment  | Santiment                                | https://app.santiment.net/                                                         |
 | shroom     | ShroomDK                                 | https://sdk.flipsidecrypto.xyz/shroomdk                                            |
 | tokenterminal    | Token Terminal                     | https://tokenterminal.com/                                                         |
+

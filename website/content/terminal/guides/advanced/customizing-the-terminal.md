@@ -1,5 +1,5 @@
 ---
-sidebar_position: 2
+sidebar_position: 4
 title: Customizing the Terminal
 ---
 
@@ -39,3 +39,4 @@ includes the following:
 - `watermark` whether to include the watermark of OpenBB Terminal in figures (default is yes).
 - `cmdloc` whether the location of the command is displayed in figures (default is yes).
 - `tbhint` whether usage hints are displayed in the bottom toolbar (default is yes).
+
