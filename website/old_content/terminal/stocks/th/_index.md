@@ -20,13 +20,14 @@ Choose from: <a href="https://openbb-finance.github.io/OpenBBTerminal/terminal/s
 <a href="https://openbb-finance.github.io/OpenBBTerminal/terminal/stocks/tradinghours/closed/" target="_blank" rel="noreferrer noopener">closed</a>,
 <a href="https://openbb-finance.github.io/OpenBBTerminal/terminal/stocks/tradinghours/all/" target="_blank" rel="noreferrer noopener">all</a> or
 <a href="https://openbb-finance.github.io/OpenBBTerminal/terminal/stocks/tradinghours/exchange/" target="_blank" rel="noreferrer noopener">exchange</a>.
+<a href="https://openbb-finance.github.io/OpenBBTerminal/terminal/stocks/tradinghours/holidays/" target="_blank" rel="noreferrer noopener">holidays</a>.
 
 Below, examples are given what these commands display, note that the tables are purposely cut off to keep the
 introduction compact.
 
 ````
 (🦋) /stocks/th/ $ open
-                      Open markets                      
+                      Open markets
 ┏━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┓
 ┃     ┃ name                              ┃ short_name ┃
 ┡━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━┩
@@ -49,7 +50,7 @@ introduction compact.
 <continues>
 
 (🦋) /stocks/th/ $ closed
-                    Closed markets                     
+                    Closed markets
 ┏━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┓
 ┃     ┃ name                             ┃ short_name ┃
 ┡━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━┩
@@ -74,7 +75,7 @@ introduction compact.
 <continues>
 
 (🦋) /stocks/th/ $ all
-                         World markets                          
+                         World markets
 ┏━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
 ┃     ┃ name                              ┃ short_name ┃ open  ┃
 ┡━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
@@ -120,10 +121,10 @@ Market open:   False
 
 Selected symbol
 Symbol:        FB2.L
-Name:          LEVERAGE SHARES PUBLIC LIMITED 
+Name:          LEVERAGE SHARES PUBLIC LIMITED
 Market open:   False
 
-(🦋) /stocks/th/ $ exchange BO                                   
+(🦋) /stocks/th/ $ exchange BO
 ┏━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃                       ┃ BSE                                                                       ┃
 ┡━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
@@ -151,9 +152,36 @@ Market open:   False
 ├───────────────────────┼───────────────────────────────────────────────────────────────────────────┤
 │ timezone              │ Asia/Kolkata                                                              │
 ├───────────────────────┼───────────────────────────────────────────────────────────────────────────┤
-│ flag                  │ 🇮🇳                                                                        
+│ flag                  │ 🇮🇳
 ├───────────────────────┼───────────────────────────────────────────────────────────────────────────┤
 │ open                  │ False                                                                     │
 └───────────────────────┴───────────────────────────────────────────────────────────────────────────┘
+
+
+
+(🦋) /stocks/th/ $ holidays BATS 2024
+         BATS
+┏━━━━━━┳━━━━━━━━━━━━━━┓
+┃      ┃ Holiday Date ┃
+┡━━━━━━╇━━━━━━━━━━━━━━┩
+│ 1805 │ 2024-01-01   │
+├──────┼──────────────┤
+│ 1806 │ 2024-01-15   │
+├──────┼──────────────┤
+│ 1807 │ 2024-02-19   │
+├──────┼──────────────┤
+│ 1808 │ 2024-03-29   │
+├──────┼──────────────┤
+│ 1809 │ 2024-05-27   │
+├──────┼──────────────┤
+│ 1810 │ 2024-07-04   │
+├──────┼──────────────┤
+│ 1811 │ 2024-09-02   │
+├──────┼──────────────┤
+│ 1812 │ 2024-11-28   │
+├──────┼──────────────┤
+│ 1813 │ 2024-12-25   │
+└──────┴──────────────┘
+
 ````
 
