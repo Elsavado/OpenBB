@@ -43,3 +43,12 @@ class User:
         else:
             console.print("[info]Only you know...[/info]\n")
 
+    @classmethod
+    def logout(cls):
+        """Logout."""
+        User.TOKEN_TYPE = ""
+        User.TOKEN = ""
+        User.EMAIL = ""
+        User.UUID = ""
+        obbff.USE_FLAIR = ":openbb"
+
