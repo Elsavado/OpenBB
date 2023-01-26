@@ -10,6 +10,7 @@ def find(
     key: str = "symbol",
     limit: int = 10,
     export: str = "",
+    sheet_name: str = None,
 ) -> None:
     """Find similar coin by coin name,symbol or id.
 
@@ -48,5 +49,6 @@ def find(
             os.path.dirname(os.path.abspath(__file__)),
             "find",
             df,
+            sheet_name,
         )
 
