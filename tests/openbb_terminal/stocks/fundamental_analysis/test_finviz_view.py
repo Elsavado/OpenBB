@@ -23,3 +23,18 @@ def test_display_screen_data(mocker, use_tab):
     )
     finviz_view.display_screen_data(symbol="AAPL", export="")
 
+
+@pytest.mark.vcr(record_mode="none")
+@pytest.mark.parametrize(
+    "val, expected",
+    [
+        ("RANDOM_VALUE", "RANDOM_VALUE"),
+        ("Upgrade", "[green]Upgrade[/green]"),
+        ("Downgrade", "[red]Downgrade[/red]"),
+        ("Reiterated", "[yellow]Reiterated[/yellow]"),
+    ],
+)
+def test_lambda_category_color_red_green(val, expected):
+    result = finviz_view.lambda_category_color_red_green(val=val)
+    assert result == expected
+
