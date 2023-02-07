@@ -1,5 +1,7 @@
 ---
 title: Stocks
+keywords: [stocks, fundamental analysis, analysis, Behavioural, strategy, comparison, due diligence, discovery, dark pool, short, data, forecasting, fundamental, quantitative, government, forecating, ml, ai, machine learning, artificial intelligence, insider, trading, research, sector, industry, technical, trading hours, quote, market data, close, adjusted close, download, export, tools, openbb terminal]
+description: The Stocks menu is the high-level menu for the Public Equity asset class. It contains functions for searching and loading company market data, showing candle charts, quotes and company specifics via a large selection of sub-menus. The sub-menus break the functions down into groups based on the type of data they return. They are listed below with a short description. Refer to each sub-menu's introductory guide for a more detailed explanation of the functions within.
 ---
 
 The Stocks menu is the high-level menu for the Public Equity asset class. It contains functions for searching and loading company market data, showing candle charts, quotes and company specifics via a large selection of sub-menus. The sub-menus break the functions down into groups based on the type of data they return. They are listed below with a short description. Refer to each sub-menu's introductory guide for a more detailed explanation of the functions within.
@@ -401,9 +403,10 @@ search -h
 Prints the help dialogue for the command:
 
 ```console
-usage: search [-q QUERY [QUERY ...]] [-c country] [-s sector] [-i industry] [-e exchange] [-h] [--export {csv,json,xlsx}] [-l LIMIT]
+usage: search [-q QUERY [QUERY ...]] [-c country] [-s sector] [-i industry] [-e exchange] [-a] [-h] [--export EXPORT] [--sheet-name SHEET_NAME [SHEET_NAME ...]] [-l LIMIT]
 
-Show companies matching the search query
+Show companies matching the search query, country, sector, industry and/or exchange. Note that by default only the United States exchanges are searched which tend to contain the most extensive
+data for each company. To search all exchanges use the --all-exchanges flag.
 
 optional arguments:
   -q QUERY [QUERY ...], --query QUERY [QUERY ...]
@@ -416,55 +419,90 @@ optional arguments:
                         Search by industry to find stocks matching the criteria (default: )
   -e exchange, --exchange exchange
                         Search by a specific exchange country to find stocks matching the criteria (default: )
+  -a, --all-exchanges   Whether to search all exchanges, without this option only the United States market is searched. (default: False)
   -h, --help            show this help message (default: False)
-  --export {csv,json,xlsx}
-                        Export raw data into csv, json, xlsx (default: )
+  --export EXPORT       Export raw data into csv, json, xlsx (default: )
+  --sheet-name SHEET_NAME [SHEET_NAME ...]
+                        Name of excel sheet to save data to. Only valid for .xlsx files. (default: None)
   -l LIMIT, --limit LIMIT
                         Number of entries to show in data. (default: 10)
 
 For more information and examples, use 'about search' to access the related guide.
 ```
 
-The applied syntax will look something like:
+As an example, if you wish to obtain the ticker for Apple, you can do so with the following:
 
-```console
-search -s technology --country india -e india --export csv
+```
+(🦋) /stocks/ $ search -q apple
+
+                                              Companies found on term apple                                               
+┏━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┓
+┃      ┃ Name                                ┃ Country       ┃ Sector             ┃ Industry                  ┃ Exchange ┃
+┡━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━┩
+│ AAPL │ Apple Inc.                          │ United States │ Technology         │ Consumer Electronics      │ NMS      │
+├──────┼─────────────────────────────────────┼───────────────┼────────────────────┼───────────────────────────┼──────────┤
+│ AGPL │ Apple Green Holding, Inc.           │ Canada        │ Technology         │ Software - Application    │ PNK      │
+├──────┼─────────────────────────────────────┼───────────────┼────────────────────┼───────────────────────────┼──────────┤
+│ APLE │ Apple Hospitality REIT, Inc.        │ United States │ Real Estate        │ REIT - Hotel & Motel      │ NYQ      │
+├──────┼─────────────────────────────────────┼───────────────┼────────────────────┼───────────────────────────┼──────────┤
+│ APRU │ Apple Rush Company, Inc.            │ United States │ Consumer Defensive │ Beverages - Non-Alcoholic │ PNK      │
+├──────┼─────────────────────────────────────┼───────────────┼────────────────────┼───────────────────────────┼──────────┤
+│ GAPJ │ Golden Apple Oil & Gas Inc.         │ United States │                    │                           │ PNK      │
+├──────┼─────────────────────────────────────┼───────────────┼────────────────────┼───────────────────────────┼──────────┤
+│ MLP  │ Maui Land & Pineapple Company, Inc. │ United States │ Real Estate        │ Real Estate Services      │ NYQ      │
+├──────┼─────────────────────────────────────┼───────────────┼────────────────────┼───────────────────────────┼──────────┤
+│ PNPL │ Pineapple, Inc.                     │ United States │ Healthcare         │ Pharmaceutical Retailers  │ PNK      │
+└──────┴─────────────────────────────────────┴───────────────┴────────────────────┴───────────────────────────┴──────────┘
 ```
 
-The results returned are:
+With a variety of options to also discover country-specific and sector-specific companies:
 
-```console
-                          Companies found on an exchange in India in India within Technology
-┏━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┓
-┃               ┃ Name                            ┃ Country ┃ Sector     ┃ Industry                        ┃ Exchange ┃
-┡━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━┩
-│ 3IINFOTECH.NS │ 3i Infotech Limited             │ India   │ Technology │ Information Technology Services │ None     │
-├───────────────┼─────────────────────────────────┼─────────┼────────────┼─────────────────────────────────┼──────────┤
-│ 543282.BO     │ Niks Technology Limited         │ India   │ Technology │ Information Technology Services │ None     │
-├───────────────┼─────────────────────────────────┼─────────┼────────────┼─────────────────────────────────┼──────────┤
-│ ACCELYA.NS    │ Accelya Solutions India Limited │ India   │ Technology │ Information Technology Services │ None     │
-├───────────────┼─────────────────────────────────┼─────────┼────────────┼─────────────────────────────────┼──────────┤
-│ ADROITINFO.NS │ Adroit Infotech Limited         │ India   │ Technology │ Information Technology Services │ None     │
-├───────────────┼─────────────────────────────────┼─────────┼────────────┼─────────────────────────────────┼──────────┤
-│ ADSL.NS       │ Allied Digital Services Limited │ India   │ Technology │ Information Technology Services │ None     │
-├───────────────┼─────────────────────────────────┼─────────┼────────────┼─────────────────────────────────┼──────────┤
-│ AGCNET.NS     │ AGC Networks Limited            │ India   │ Technology │ Software - Application          │ None     │
-├───────────────┼─────────────────────────────────┼─────────┼────────────┼─────────────────────────────────┼──────────┤
-│ AIRAN.NS      │ Airan Limited                   │ India   │ Technology │ Information Technology Services │ None     │
-├───────────────┼─────────────────────────────────┼─────────┼────────────┼─────────────────────────────────┼──────────┤
-│ AKSHOPTFBR.NS │ Aksh Optifibre Limited          │ India   │ Technology │ Communication Equipment         │ None     │
-├───────────────┼─────────────────────────────────┼─────────┼────────────┼─────────────────────────────────┼──────────┤
-│ ALANKIT.NS    │ Alankit Limited                 │ India   │ Technology │ Information Technology Services │ None     │
-├───────────────┼─────────────────────────────────┼─────────┼────────────┼─────────────────────────────────┼──────────┤
-│ AMBER.NS      │ Amber Enterprises India Limited │ India   │ Technology │ Consumer Electronics            │ None     │
-└───────────────┴─────────────────────────────────┴─────────┴────────────┴─────────────────────────────────┴──────────┘
-
-Saved file: /Users/{username}/OpenBBUserData/exports/20221201_115807_stocks_search.csv
 ```
+(🦋) /stocks/ $ search --sector technology --country united_kingdom -l 20
 
-The exported file will contain all results, despite not being shown on screen. To view more results, add the `--limit` argument.
-
-```console
-search -s technology --country india -e india --limit 1000
+                                  Companies found in United Kingdom within Technology                                   
+┏━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┓
+┃       ┃ Name                          ┃ Country        ┃ Sector     ┃ Industry                            ┃ Exchange ┃
+┡━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━┩
+│ ATC   │ Atotech Limited               │ United Kingdom │ Technology │ Electronic Components               │ NYQ      │
+├───────┼───────────────────────────────┼────────────────┼────────────┼─────────────────────────────────────┼──────────┤
+│ MIME  │ Mimecast Limited              │ United Kingdom │ Technology │ Software - Infrastructure           │ NMS      │
+├───────┼───────────────────────────────┼────────────────┼────────────┼─────────────────────────────────────┼──────────┤
+│ NNOCF │ Nanoco Group plc              │ United Kingdom │ Technology │ Semiconductor Equipment & Materials │ PNK      │
+├───────┼───────────────────────────────┼────────────────┼────────────┼─────────────────────────────────────┼──────────┤
+│ OXINF │ Oxford Instruments plc        │ United Kingdom │ Technology │ Semiconductor Equipment & Materials │ PNK      │
+├───────┼───────────────────────────────┼────────────────┼────────────┼─────────────────────────────────────┼──────────┤
+│ PSFE  │ Paysafe Limited               │ United Kingdom │ Technology │ Information Technology Services     │ NYQ      │
+├───────┼───────────────────────────────┼────────────────┼────────────┼─────────────────────────────────────┼──────────┤
+│ PXAMF │ Location Sciences Group PLC   │ United Kingdom │ Technology │ Software - Application              │ PNK      │
+├───────┼───────────────────────────────┼────────────────┼────────────┼─────────────────────────────────────┼──────────┤
+│ RNSHF │ Renishaw plc                  │ United Kingdom │ Technology │ Scientific & Technical Instruments  │ PNK      │
+├───────┼───────────────────────────────┼────────────────┼────────────┼─────────────────────────────────────┼──────────┤
+│ MFGP  │ Micro Focus International plc │ United Kingdom │ Technology │ Software - Infrastructure           │ NYQ      │
+├───────┼───────────────────────────────┼────────────────┼────────────┼─────────────────────────────────────┼──────────┤
+│ SEPJF │ Spectris plc                  │ United Kingdom │ Technology │ Scientific & Technical Instruments  │ PNK      │
+├───────┼───────────────────────────────┼────────────────┼────────────┼─────────────────────────────────────┼──────────┤
+│ SLLN  │ Searchlight Solutions Ltd.    │ United Kingdom │ Technology │ Information Technology Services     │ PNK      │
+├───────┼───────────────────────────────┼────────────────┼────────────┼─────────────────────────────────────┼──────────┤
+│ SPMYY │ Spirent Communications plc    │ United Kingdom │ Technology │ Software - Infrastructure           │ PNK      │
+├───────┼───────────────────────────────┼────────────────┼────────────┼─────────────────────────────────────┼──────────┤
+│ SPNUF │ Spirent Communications plc    │ United Kingdom │ Technology │ Software - Infrastructure           │ PNK      │
+├───────┼───────────────────────────────┼────────────────┼────────────┼─────────────────────────────────────┼──────────┤
+│ TEKCF │ Tekcapital plc                │ United Kingdom │ Technology │ Software - Application              │ PNK      │
+├───────┼───────────────────────────────┼────────────────┼────────────┼─────────────────────────────────────┼──────────┤
+│ TTCNF │ Telit Communications PLC      │ United Kingdom │ Technology │ Communication Equipment             │ PNK      │
+├───────┼───────────────────────────────┼────────────────┼────────────┼─────────────────────────────────────┼──────────┤
+│ TTGPF │ TT Electronics plc            │ United Kingdom │ Technology │ Electronic Components               │ PNK      │
+├───────┼───────────────────────────────┼────────────────┼────────────┼─────────────────────────────────────┼──────────┤
+│ SGPYY │ The Sage Group plc            │ United Kingdom │ Technology │ Software - Application              │ PNK      │
+├───────┼───────────────────────────────┼────────────────┼────────────┼─────────────────────────────────────┼──────────┤
+│ VVPR  │ VivoPower International PLC   │ United Kingdom │ Technology │ Solar                               │ NMS      │
+├───────┼───────────────────────────────┼────────────────┼────────────┼─────────────────────────────────────┼──────────┤
+│ MCFUF │ Micro Focus International plc │ United Kingdom │ Technology │ Software - Infrastructure           │ PNK      │
+├───────┼───────────────────────────────┼────────────────┼────────────┼─────────────────────────────────────┼──────────┤
+│ KNNNF │ Kainos Group plc              │ United Kingdom │ Technology │ Software - Application              │ PNK      │
+├───────┼───────────────────────────────┼────────────────┼────────────┼─────────────────────────────────────┼──────────┤
+│ AVEVF │ AVEVA Group plc               │ United Kingdom │ Technology │ Software - Application              │ PNK      │
+└───────┴───────────────────────────────┴────────────────┴────────────┴─────────────────────────────────────┴──────────┘
 ```
 
