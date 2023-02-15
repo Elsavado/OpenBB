@@ -26,7 +26,7 @@ All commands in this menu will rely on the interval and window chosen when <a hr
 
 To begin, enter the menu from one of the menus listed above by entering `ta`.
 
-![The Technical Analysis menu, with BTC loaded](https://user-images.githubusercontent.com/85772166/174499113-02648936-f8d1-40ca-8ba3-036fb4324666.png)
+<img width="800" alt="image" src="https://user-images.githubusercontent.com/46355364/218977681-de39092f-5381-46dd-b5b5-915fc6ee506f.png">
 
 Choose a beginning and end date to see a volume-weighted average price chart of the loaded ticker. `vwap --start 2022-01-01 --end 2022-06-17`
 
@@ -58,7 +58,30 @@ The asset price is between the Middle and the Lower Bollinger Bands.
 
 `recom` projects buy & sell signals for the short-term.
 
-![Recommendations from T/A](https://user-images.githubusercontent.com/85772166/174499195-9d4f8604-dec9-453f-815d-6c89f2b8b216.png)
+```
+(🦋) /stocks/ta/ $ recom
+
+               Ticker Recommendation
+┏━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━┳━━━━━━┳━━━━━━━━━┓
+┃         ┃ RECOMMENDATION ┃ BUY ┃ SELL ┃ NEUTRAL ┃
+┡━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━╇━━━━━━╇━━━━━━━━━┩
+│ 1 month │ SELL           │ 2   │ 15   │ 9       │
+├─────────┼────────────────┼─────┼──────┼─────────┤
+│ 1 week  │ SELL           │ 5   │ 11   │ 10      │
+├─────────┼────────────────┼─────┼──────┼─────────┤
+│ 1 day   │ BUY            │ 11  │ 5    │ 10      │
+├─────────┼────────────────┼─────┼──────┼─────────┤
+│ 4 hours │ BUY            │ 15  │ 2    │ 9       │
+├─────────┼────────────────┼─────┼──────┼─────────┤
+│ 1 hour  │ BUY            │ 14  │ 3    │ 9       │
+├─────────┼────────────────┼─────┼──────┼─────────┤
+│ 15 min  │ BUY            │ 15  │ 3    │ 8       │
+├─────────┼────────────────┼─────┼──────┼─────────┤
+│ 5 min   │ BUY            │ 16  │ 2    │ 8       │
+├─────────┼────────────────┼─────┼──────┼─────────┤
+│ 1 min   │ BUY            │ 16  │ 3    │ 7       │
+└─────────┴────────────────┴─────┴──────┴─────────┘
+```
 
 Bollinger Bands with a 1-minute resolution for AMZN - `bbands`
 
@@ -68,3 +91,4 @@ Bollinger Bands with a 1-minute resolution for AMZN - `bbands`
 The Accumulation/Distribution line of AMZN - `ad`
 
 ![AMZN Accumulation/Distribution Line](https://user-images.githubusercontent.com/85772166/174499247-e63f8f57-a06a-446b-bca3-0fe89258fd4b.png)
+
