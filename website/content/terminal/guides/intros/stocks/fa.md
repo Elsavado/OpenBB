@@ -1,11 +1,7 @@
 ---
 title: Fundamental Analysis
-keywords: ["fundamentals", "fundamental", "fa", "ratios", "earnings", "balance", "income", "cash", "statement", "statements", "sec", "multiples", "price", "ebitda", "ebitdam", "revenue", "quarter", "annual", "change", "company", "performance", "filing", "filings", "10K", "8K", "audit", "audited"]
-date: "2022-06-20"
-type: guides
-status: publish
-excerpt: "This guide introduces the Fundamental Analysis menu within the Stocks menu, briefly explains the features, and provides examples in context."
-geekdocCollapseSection: true
+keywords: [fundamentals, fundamental, fa, ratios, earnings, balance, income, cash, statement, statements, sec, multiples, price, ebitda, ebitdam, revenue, quarter, annual, change, company, performance, filing, filings, 10K, 8K, audit, audited]
+description: This guide introduces the Fundamental Analysis menu within the Stocks menu, briefly explains the features, and provides examples in context.
 ---
 
 The Fundamental Analysis menu is a set of tools for measuring a company's intrinsic value, relative to the market price. Functions within this menu are generally microeconomic factors. The purpose is to harness data reported in financial statements and estimate the tangible value of a share. Revenue of companies with a long public history are easier to forecast, and the consensus of many analysts will indicate the level of confidence in future expectations. In addition to these features, there are <a href="/terminal/guides/intros/stocks/screener/" target="_blank" rel="noreferrer noopener">screeners</a> to compare fundamentals across groups of companies.
@@ -14,11 +10,11 @@ The Fundamental Analysis menu is a set of tools for measuring a company's intrin
 
 Enter the submenu from the <a href="/terminal/guides/intros/stocks/" target="_blank" rel="noreferrer noopener">Stocks menu</a>, with a ticker loaded.
 
-<img width="1166" alt="Fundamental Analysis Menu" src="https://user-images.githubusercontent.com/85772166/175221782-87f0d0df-3a50-4268-8af8-a5f1f12f3d32.png"></img>
+<img width="800" alt="image" src="https://user-images.githubusercontent.com/46355364/218980249-5d98c0e0-6fba-4f62-acb2-2984f5fd517b.png"></img>
 
-Some commands offer interpretations of the data, but, the majority are statements reported to the SEC. The `data` command is a table of basic statistics, including price.
+Some commands offer interpretations of the data, but, the majority are statements reported to the SEC. The `overview` command is a table of basic statistics, including price.
 ````
-(🦋) /stocks/fa/ $ data
+(🦋) /stocks/fa/ $ overview
 
                    Ticker Screener
 ┏━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
@@ -106,25 +102,193 @@ NOT consistently high return on equity
 NOT consistently high return on assets
 5x Net Income < Long-Term Debt
 ````
-Historical market cap (`mktcap`) is a different way to look at a company's value over time. It can be useful for smoothing a profile where the number of outstanding shares is dynamic.
 
-![Historical Market Cap of Smith & Wesson](https://user-images.githubusercontent.com/85772166/175222009-30929c7b-5de9-49dd-862f-569fd8b28732.png)
+Historical enterprise value(`enterprise`) is a different way to look at a company's value over time. It can be useful for smoothing a profile where the number of outstanding shares is dynamic.
 
-There are optional arguments for every command, attach the `-h` argument to show the help dialogue.
+```
+(🦋) /stocks/fa/ $ enterprise -l 10
+
+                                                                   TSLA Enterprise                                                                    
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃                                 ┃ 2012      ┃ 2013      ┃ 2014     ┃ 2015     ┃ 2016     ┃ 2017     ┃ 2018     ┃ 2019      ┃ 2020      ┃ 2021      ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ Symbol                          │ TSLA      │ TSLA      │ TSLA     │ TSLA     │ TSLA     │ TSLA     │ TSLA     │ TSLA      │ TSLA      │ TSLA      │
+├─────────────────────────────────┼───────────┼───────────┼──────────┼──────────┼──────────┼──────────┼──────────┼───────────┼───────────┼───────────┤
+│ Stock price                     │ 2.501     │ 12.189    │ 13.573   │ 12.747   │ 16.709   │ 23.055   │ 20.585   │ 42.721    │ 264.510   │ 282.117   │
+├─────────────────────────────────┼───────────┼───────────┼──────────┼──────────┼──────────┼──────────┼──────────┼───────────┼───────────┼───────────┤
+│ Number of shares                │ 1.610 B   │ 1.791 B   │ 1.869 B  │ 1.923 B  │ 2.163 B  │ 2.486 B  │ 2.558 B  │ 2.655 B   │ 2.880 B   │ 2.958 B   │
+├─────────────────────────────────┼───────────┼───────────┼──────────┼──────────┼──────────┼──────────┼──────────┼───────────┼───────────┼───────────┤
+│ Market capitalization           │ 4.028 B   │ 21.835 B  │ 25.363 B │ 24.512 B │ 36.144 B │ 57.322 B │ 52.653 B │ 113.423 B │ 761.789 B │ 834.501 B │
+├─────────────────────────────────┼───────────┼───────────┼──────────┼──────────┼──────────┼──────────┼──────────┼───────────┼───────────┼───────────┤
+│ Add total debt                  │ 466.666 M │ 606.878 M │ 2.509 B  │ 2.716 B  │ 8.588 B  │ 12.116 B │ 13.827 B │ 14.697 B  │ 13.279 B  │ 8.873 B   │
+├─────────────────────────────────┼───────────┼───────────┼──────────┼──────────┼──────────┼──────────┼──────────┼───────────┼───────────┼───────────┤
+│ Minus cash and cash equivalents │ 201.890 M │ 845.889 M │ 1.906 B  │ 1.197 B  │ 3.393 B  │ 3.368 B  │ 3.686 B  │ 6.268 B   │ 19.384 B  │ 17.576 B  │
+├─────────────────────────────────┼───────────┼───────────┼──────────┼──────────┼──────────┼──────────┼──────────┼───────────┼───────────┼───────────┤
+│ Enterprise value                │ 4.293 B   │ 21.596 B  │ 25.966 B │ 26.031 B │ 41.339 B │ 66.070 B │ 62.795 B │ 121.852 B │ 755.684 B │ 825.798 B │
+└─────────────────────────────────┴───────────┴───────────┴──────────┴──────────┴──────────┴──────────┴──────────┴───────────┴───────────┴───────────┘
+```
+
+When loading a different company, for example CF Industries, by using `load CF` this changes the output of each command. For example, `sec -l 20` prints a table of the last twenty SEC filings from the company, and provides a link to a hosted document on <a href="https://marketwatch.com" target="_blank" rel="noreferrer noopener">MarketWatch</a>.
+
+```
+(🦋) /stocks/dd/ $ sec -l 5
+
+                                                                       SEC Filings
+┏━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃            ┃ Document Date ┃ Type ┃ Category          ┃ Amended ┃ Link                                                                                ┃
+┡━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ 11/03/2022 │ 09/30/2022    │ 10-Q │ Quarterly Reports │         │ https://www.marketwatch.com/investing/stock/cf/financials/secfilings?docid=16174027 │
+├────────────┼───────────────┼──────┼───────────────────┼─────────┼─────────────────────────────────────────────────────────────────────────────────────┤
+│ 11/02/2022 │ 11/02/2022    │ 8-K  │ Special Events    │         │ https://www.marketwatch.com/investing/stock/cf/financials/secfilings?docid=16172018 │
+├────────────┼───────────────┼──────┼───────────────────┼─────────┼─────────────────────────────────────────────────────────────────────────────────────┤
+│ 11/02/2022 │ 11/02/2022    │ 8-K  │ Special Events    │         │ https://www.marketwatch.com/investing/stock/cf/financials/secfilings?docid=16171608 │
+├────────────┼───────────────┼──────┼───────────────────┼─────────┼─────────────────────────────────────────────────────────────────────────────────────┤
+│ 08/02/2022 │ 06/30/2022    │ 10-Q │ Quarterly Reports │         │ https://www.marketwatch.com/investing/stock/cf/financials/secfilings?docid=15984714 │
+├────────────┼───────────────┼──────┼───────────────────┼─────────┼─────────────────────────────────────────────────────────────────────────────────────┤
+│ 08/01/2022 │ 08/01/2022    │ 8-K  │ Special Events    │         │ https://www.marketwatch.com/investing/stock/cf/financials/secfilings?docid=15982380 │
+└────────────┴───────────────┴──────┴───────────────────┴─────────┴─────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+`pt` displays a chart of historical adjusted closing prices and price targets. `pt --raw` prints a table, `pt --export xlsx` exports a spreadsheet, while `pt -l` limits the number of price targets`.
+
+![Historical price targets for CF Industries](https://user-images.githubusercontent.com/85772166/176111207-4fe741a8-df49-4cbb-8216-94edebde77b7.png)
+
 
 ### Examples
 
-The `cal` command will show the upcoming earnings date, and the averages of same-period past-performance.
+Loading in TSLA with `load TSLA`, you have the ability to show future earning estimations with `est`.
+
+```
+(🦋) /stocks/dd/ $ est -e quarterearnings
+
+                                         Quarterly Earnings Estimates
+┏━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┓
+┃                  ┃ Previous Quarter ┃ Current Quarter ┃ Next Quarter    ┃ Current Year    ┃ Next Year       ┃
+┡━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━┩
+│ Date             │ ending 09/30/22  │ ending 12/31/22 │ ending 03/31/23 │ ending 12/31/22 │ ending 12/31/23 │
+├──────────────────┼──────────────────┼─────────────────┼─────────────────┼─────────────────┼─────────────────┤
+│ No. of Analysts  │ 11               │ 8               │ -               │ 10              │ 12              │
+├──────────────────┼──────────────────┼─────────────────┼─────────────────┼─────────────────┼─────────────────┤
+│ Average Estimate │ -0.321 USD       │ -0.150 USD      │ -               │ -1.158 USD      │ -0.103 USD      │
+├──────────────────┼──────────────────┼─────────────────┼─────────────────┼─────────────────┼─────────────────┤
+│ Year Ago         │ -2.060 USD       │ -0.490 USD      │ -               │ -7.490 USD      │ -1.158 USD      │
+├──────────────────┼──────────────────┼─────────────────┼─────────────────┼─────────────────┼─────────────────┤
+│ Publish Date     │ 11/2/2022        │ 1/26/2023       │ -               │ -               │ -               │
+└──────────────────┴──────────────────┴─────────────────┴─────────────────┴─────────────────┴─────────────────┘
+(🦋) /stocks/dd/ $ est
+
+                      Annual Earnings Estimates
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━━━┓
+┃                                ┃ 2022   ┃ 2023   ┃ 2024   ┃ 2025   ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━━━┩
+│ Revenue                        │ 1,372  │ 1,899  │ 2,162  │ 2,434  │
+├────────────────────────────────┼────────┼────────┼────────┼────────┤
+│ Dividend                       │ 0.00   │ 0.00   │ 0.00   │ 0.00   │
+├────────────────────────────────┼────────┼────────┼────────┼────────┤
+│ Dividend Yield (in %)          │ -      │ -      │ -      │ -      │
+├────────────────────────────────┼────────┼────────┼────────┼────────┤
+│ EPS                            │ -1.16  │ -      │ -0.10  │ 0.17   │
+├────────────────────────────────┼────────┼────────┼────────┼────────┤
+│ P/E Ratio                      │ -7.95  │ -33.78 │ -89.33 │ 53.05  │
+├────────────────────────────────┼────────┼────────┼────────┼────────┤
+│ EBIT                           │ -993   │ -497   │ -326   │ 132    │
+├────────────────────────────────┼────────┼────────┼────────┼────────┤
+│ EBITDA                         │ -140   │ 307    │ 456    │ 579    │
+├────────────────────────────────┼────────┼────────┼────────┼────────┤
+│ Net Profit                     │ -1,010 │ -429   │ -243   │ -58    │
+├────────────────────────────────┼────────┼────────┼────────┼────────┤
+│ Net Profit Adjusted            │ -221   │ -89    │ 96     │ 494    │
+├────────────────────────────────┼────────┼────────┼────────┼────────┤
+│ Pre-Tax Profit                 │ -1,009 │ -484   │ -200   │ 140    │
+├────────────────────────────────┼────────┼────────┼────────┼────────┤
+│ Net Profit (Adjusted)          │ -998   │ -589   │ -645   │ -      │
+├────────────────────────────────┼────────┼────────┼────────┼────────┤
+│ EPS (Non-GAAP) ex. SOE         │ -0.61  │ 0.02   │ 0.21   │ 0.45   │
+├────────────────────────────────┼────────┼────────┼────────┼────────┤
+│ EPS (GAAP)                     │ -1.18  │ -0.36  │ -0.15  │ -0.19  │
+├────────────────────────────────┼────────┼────────┼────────┼────────┤
+│ Gross Income                   │ -      │ -      │ -      │ -      │
+├────────────────────────────────┼────────┼────────┼────────┼────────┤
+│ Cash Flow from Investing       │ -54    │ -29    │ -33    │ -11    │
+├────────────────────────────────┼────────┼────────┼────────┼────────┤
+│ Cash Flow from Operations      │ 628    │ 192    │ 439    │ 1,483  │
+├────────────────────────────────┼────────┼────────┼────────┼────────┤
+│ Cash Flow from Financing       │ -4     │ 44     │ 45     │ 46     │
+├────────────────────────────────┼────────┼────────┼────────┼────────┤
+│ Cash Flow per Share            │ -1.11  │ 0.19   │ 0.56   │ -      │
+├────────────────────────────────┼────────┼────────┼────────┼────────┤
+│ Free Cash Flow                 │ 596    │ 163    │ 406    │ 1,472  │
+├────────────────────────────────┼────────┼────────┼────────┼────────┤
+│ Free Cash Flow per Share       │ -1.25  │ 0.16   │ 0.87   │ 1.58   │
+├────────────────────────────────┼────────┼────────┼────────┼────────┤
+│ Book Value per Share           │ 7.65   │ 7.67   │ 10.58  │ 6.82   │
+├────────────────────────────────┼────────┼────────┼────────┼────────┤
+│ Net Debt                       │ -2,314 │ -2,314 │ -2,314 │ -      │
+├────────────────────────────────┼────────┼────────┼────────┼────────┤
+│ Research & Development Exp.    │ 828    │ 816    │ 861    │ 887    │
+├────────────────────────────────┼────────┼────────┼────────┼────────┤
+│ Capital Expenditure            │ 31     │ 29     │ 33     │ 11     │
+├────────────────────────────────┼────────┼────────┼────────┼────────┤
+│ Selling, General & Admin. Exp. │ 2,354  │ 2,286  │ 2,576  │ -      │
+├────────────────────────────────┼────────┼────────┼────────┼────────┤
+│ Shareholder’s Equity           │ 7,010  │ 7,107  │ 11,227 │ 6,845  │
+├────────────────────────────────┼────────┼────────┼────────┼────────┤
+│ Total Assets                   │ 23,590 │ 24,209 │ 24,837 │ 36,691 │
+└────────────────────────────────┴────────┴────────┴────────┴────────┘
+(🦋) /stocks/dd/ $
+```
+
+Or check recommendations from several investment banks with `analyst`:
+
+```
+(🦋) /stocks/dd/ $ analyst
+
+                                            Display Analyst Ratings
+┏━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃            ┃ category  ┃ analyst           ┃ rating                      ┃ target ┃ target_from ┃ target_to ┃
+┡━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ 2022-08-31 │ Downgrade │ Barclays          │ Equal Weight -> Underweight │ 10.00  │ nan         │ nan       │
+├────────────┼───────────┼───────────────────┼─────────────────────────────┼────────┼─────────────┼───────────┤
+│ 2022-06-27 │ Upgrade   │ Goldman           │ Sell -> Neutral             │ nan    │ 11.50       │ 9.50      │
+├────────────┼───────────┼───────────────────┼─────────────────────────────┼────────┼─────────────┼───────────┤
+│ 2022-06-15 │ Downgrade │ Atlantic Equities │ Neutral -> Underweight      │ nan    │ 15.00       │ 5.00      │
+├────────────┼───────────┼───────────────────┼─────────────────────────────┼────────┼─────────────┼───────────┤
+│ 2022-04-08 │ Downgrade │ Goldman           │ Neutral -> Sell             │ nan    │ 15.00       │ 13.00     │
+├────────────┼───────────┼───────────────────┼─────────────────────────────┼────────┼─────────────┼───────────┤
+│ 2022-03-30 │ Initiated │ Morgan Stanley    │ Equal-Weight                │ 15.00  │ nan         │ nan       │
+└────────────┴───────────┴───────────────────┴─────────────────────────────┴────────┴─────────────┴───────────┘
+```
+
+
+The `revfc` command will show revenue estimations:
 
 ````
-(🦋) /stocks/fa/ $ cal
+(🦋) /stocks/fa/ $ revfc
 
-                                              SWBI Calendar Earnings
-┏━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┓
-┃ Earnings Date ┃ Earnings Average ┃ Earnings Low ┃ Earnings High ┃ Revenue Average ┃ Revenue Low ┃ Revenue High ┃
-┡━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━━━┩
-│ 06/23/2022    │ 0.690            │ 0.640        │ 0.730         │ 179.850 M       │ 176.840 M   │ 185.700 M    │
-└───────────────┴──────────────────┴──────────────┴───────────────┴─────────────────┴─────────────┴──────────────┘
+                              TSLA Revenue History and Estimations                               
+┏━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┓
+┃ fiscalyear ┃ consensus_mean ┃ change % ┃ analysts ┃ actual   ┃ consensus_low ┃ consensus_high ┃
+┡━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━┩
+│ 2022       │ 81.550 B       │ 51.51    │ 35.0     │ 81.462 B │ 78.236 B      │ 84.576 B       │
+├────────────┼────────────────┼──────────┼──────────┼──────────┼───────────────┼────────────────┤
+│ 2023       │ 102.196 B      │ 25.45    │ 28.0     │ 0        │ 92.650 B      │ 111.155 B      │
+├────────────┼────────────────┼──────────┼──────────┼──────────┼───────────────┼────────────────┤
+│ 2024       │ 134.347 B      │ 31.46    │ 30.0     │ 0        │ 113.629 B     │ 164.872 B      │
+├────────────┼────────────────┼──────────┼──────────┼──────────┼───────────────┼────────────────┤
+│ 2025       │ 158.797 B      │ 18.20    │ 15.0     │ 0        │ 125 B         │ 227.476 B      │
+├────────────┼────────────────┼──────────┼──────────┼──────────┼───────────────┼────────────────┤
+│ 2026       │ 187.483 B      │ 18.06    │ 7.0      │ 0        │ 140.305 B     │ 289.700 B      │
+├────────────┼────────────────┼──────────┼──────────┼──────────┼───────────────┼────────────────┤
+│ 2027       │ 232.138 B      │ 23.82    │ 4.0      │ 0        │ 162.241 B     │ 369.400 B      │
+├────────────┼────────────────┼──────────┼──────────┼──────────┼───────────────┼────────────────┤
+│ 2028       │ 287.690 B      │ 23.93    │ 3.0      │ 0        │ 171.040 B     │ 499.300 B      │
+├────────────┼────────────────┼──────────┼──────────┼──────────┼───────────────┼────────────────┤
+│ 2029       │ 325.285 B      │ 13.07    │ 3.0      │ 0        │ 175.277 B     │ 596.400 B      │
+├────────────┼────────────────┼──────────┼──────────┼──────────┼───────────────┼────────────────┤
+│ 2030       │ 376.121 B      │ 15.63    │ 3.0      │ 0        │ 175.756 B     │ 735.800 B      │
+├────────────┼────────────────┼──────────┼──────────┼──────────┼───────────────┼────────────────┤
+│ 2031       │ 775.300 B      │ 106.13   │ 1.0      │ 0        │ 775.300 B     │ 775.300 B      │
+└────────────┴────────────────┴──────────┴──────────┴──────────┴───────────────┴────────────────┘
 ````
 
 The command `dupont` is a chart detailing the components of a company's return on equity.
@@ -338,6 +502,3 @@ Fiscal Date Ending
 2022                https://www.sec.gov/Archives/edgar/data/1092796/000095017022012043/0000950170-22-012043-index.htm
 ```
 
-The consistent delivery of dividends that increase over time is usually a good sign for investors. Mature companies with predictable revenue like utilities and regional banks, but also funds, pay regular dividends. `divs` will show the sixteen most recent dividend payments and the date of payment as a table. `divs -p` will display a chart of the complete dividend history. The graph below shows the dividend history of the SPDR Select Energy Sector Fund, XLE.
-
-![XLE Historical Dividends](https://user-images.githubusercontent.com/85772166/175222538-39ec28d5-c308-438f-b014-7a98ff1726bb.png)
