@@ -1,0 +1,36 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Connection:
+      - close
+      Host:
+      - api.stlouisfed.org
+    method: GET
+    uri: https://api.stlouisfed.org/fred/series/observations?api_key=6fa40707f1690bbcf91356c2ba07dab5&series_id=CPALTT01AUA657N
+  response:
+    body:
+      string: '<?xml version="1.0" encoding="utf-8" ?>
+
+        <error code="400" message="Bad Request.  The value for variable api_key is
+        not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html
+        for more information." />
+
+
+
+
+        '
+    headers:
+      Connection:
+      - close
+      Content-Length:
+      - '252'
+      Content-Type:
+      - text/xml; charset=UTF-8
+      Date:
+      - Tue, 28 Feb 2023 01:15:29 GMT
+    status:
+      code: 400
+      message: Bad Request
+version: 1
+
