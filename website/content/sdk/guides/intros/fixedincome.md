@@ -43,7 +43,7 @@ import pandas as pd
 |openbb.fixedincome.usrates |Function | Plot various treasury rates from the United States |
 |openbb.fixedincome.ycrv |Function | Gets yield curve data from FRED |
 
-Alteratively you can print the contents of the Fixed Income SDK with:
+Alternatively you can print the contents of the Fixed Income SDK with:
 ​
 ```python
 help(openbb.fixedincome)
@@ -233,3 +233,4 @@ For both `openbb.fixedincome.icebofa` and `openbb.fixedincome.icespread` it is p
 | 142 | spread | usd        | us            | bb             | ICE BofA BB US High Yield Index Option-Adjusted Spread                                                |
 | 146 | spread | usd        | us            | b              | ICE BofA Single-B US High Yield Index Option-Adjusted Spread                                          |
 | 150 | spread | usd        | us            | ccc            | ICE BofA CCC & Lower US High Yield Index Option-Adjusted Spread                                       |
+
