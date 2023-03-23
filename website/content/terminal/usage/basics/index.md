@@ -63,7 +63,7 @@ optional arguments:
   -e END, --end END     The ending date (format YYYY-MM-DD) of the stock (default: 2023-02-15)
   -i {1,5,15,30,60}, --interval {1,5,15,30,60}
                         Intraday stock minutes (default: 1440)
-  -p, --prepost         Pre/After market hours. Only works for 'yf' source, and intraday data (default: False)
+  -p, --prepost         Pre/After market hours. Only reflected in 'YahooFinance' intraday data. (default: False)
   -f FILEPATH, --file FILEPATH
                         Path to load custom file. (default: None)
   -m, --monthly         Load monthly data (default: False)
@@ -112,3 +112,4 @@ We can check that this period has changed by looking into the <a href="https://w
 ![Candlestick Chart Amazon](https://user-images.githubusercontent.com/46355364/223211728-1317abea-36da-461c-bc3b-140ed7973173.svg)
 
 As mentioned in the <a href="#explanation-of-menus">Explanation of Menus</a>, some information also transfers over to other menus and this includes the loaded market data from <a href="/terminal/reference/stocks/load" target="_blank" rel="noreferrer noopener">load</a>. So, if you would visit the `ta` menu (which stands for <a href="https://www.investopedia.com/terms/t/technicalanalysis.asp" target="_blank" rel="noreferrer noopener">Technical Analysis</a>) you will see that, by running any command, the selected period above is depicted again. Return to the Stocks menu again by using `q` and use it again to return to the home screen which can be shown with `?`.
+
