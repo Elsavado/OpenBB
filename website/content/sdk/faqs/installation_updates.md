@@ -93,3 +93,13 @@ Refer to this issue on the Conda [GitHub](https://github.com/conda/conda/issues/
 
 </details>
 
+<details><summary>Error: Library not loaded: '/usr/local/opt/libomp/lib/libomp.dylib'</summary>
+
+This error is resolved by installing libomp from Homebrew:
+
+```console
+brew install libomp
+```
+
+</details>
+
