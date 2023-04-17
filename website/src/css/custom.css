@@ -446,3 +446,7 @@ details summary {
   background-color: #131313ff !important;
 }
 
+.main-wrapper main {
+  min-height: 1000px !important;
+}
+
