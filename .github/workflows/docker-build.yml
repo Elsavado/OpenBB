@@ -5,7 +5,7 @@ on: workflow_dispatch
 jobs:
   publish-image:
     runs-on: ubuntu-latest
-    env: 
+    env:
       OPENBBTERMINAL_DOCKER_GITHUB_REPOSITORY: ${{ github.repository }}
       OPENBB_LOGGING_APP_NAME: "gst_docker"
 
@@ -46,3 +46,4 @@ jobs:
         run: |
           docker push "${OPENBBTERMINAL_DOCKER_POETRY_IMAGE_LATEST}"
         if: startsWith(github.ref, 'refs/heads/main')
+
