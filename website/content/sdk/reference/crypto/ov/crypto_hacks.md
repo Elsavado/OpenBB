@@ -1,12 +1,23 @@
 ---
 title: crypto_hacks
-description: OpenBB SDK Function
+description: Deep dive into major cryptocurrency-related hacks with OpenBB's crypto
+  hacks models. Evaluate, sort by key parameters and view intricate details about
+  each crypto hack.
+keywords:
+- Crypto hacks
+- Crypto security
+- Cryptocurrency
+- OpenBB crypto
+- Crypto hack data
+- Crypto data sorting
 ---
+
+import HeadTitle from '@site/src/components/General/HeadTitle.tsx';
+
+<HeadTitle title="crypto.ov.crypto_hacks - Reference | OpenBB SDK Docs" />
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
-# crypto_hacks
 
 <Tabs>
 <TabItem value="model" label="Model" default>
@@ -37,8 +48,6 @@ openbb.crypto.ov.crypto_hacks(sortby: str = "Platform", ascend: bool = False)
 | ---- | ----------- |
 | pd.DataFrame | Hacks with columns {Platform,Date,Amount [$],Audited,Slug,URL} |
 ---
-
-
 
 </TabItem>
 <TabItem value="view" label="Chart">
@@ -72,7 +81,6 @@ This function does not return anything
 
 ---
 
-
-
 </TabItem>
 </Tabs>
+
