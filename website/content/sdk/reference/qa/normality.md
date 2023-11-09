@@ -1,12 +1,26 @@
 ---
 title: normality
-description: OpenBB SDK Function
+description: This page provides detailed information on OpenBB's qa.normality and
+  qa.normality_chart functions used for quantitative analysis. These functions are
+  used to generate statistics on the relation to the normal curve, targeting specific
+  data in a dataframe.
+keywords:
+- openbb.qa.normality
+- quantitative analysis
+- distribution returns
+- normal curve
+- openbb.qa.normality_chart
+- dataframe
+- statistics normality
+- targeted data
 ---
+
+import HeadTitle from '@site/src/components/General/HeadTitle.tsx';
+
+<HeadTitle title="qa.normality - Reference | OpenBB SDK Docs" />
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
-# normality
 
 <Tabs>
 <TabItem value="model" label="Model" default>
@@ -36,8 +50,6 @@ openbb.qa.normality(data: pd.DataFrame)
 | ---- | ----------- |
 | pd.DataFrame | Dataframe containing statistics of normality |
 ---
-
-
 
 </TabItem>
 <TabItem value="view" label="Chart">
@@ -69,7 +81,6 @@ This function does not return anything
 
 ---
 
-
-
 </TabItem>
 </Tabs>
+

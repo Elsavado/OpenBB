@@ -1,9 +1,21 @@
 ---
 title: quote
-description: OpenBB SDK Function
+description: Documentation on how to get forex quotes using the OpenBB Terminal. It
+  covers the different parameters that can be used, return types and also gives example
+  usage.
+keywords:
+- OpenBB Terminal Documentation
+- Forex Quotes
+- Python SDK
+- OpenBB forex.quote function
+- Forex Quote Parameter Instructions
+- YahooFinance Forex API
+- AlphaVantage Forex API
 ---
 
-# quote
+import HeadTitle from '@site/src/components/General/HeadTitle.tsx';
+
+<HeadTitle title="forex.quote - Reference | OpenBB SDK Docs" />
 
 Get forex quote.
 
@@ -47,5 +59,4 @@ EUR_USD= openbb.forex.quote("EUR/USD", source="AlphaVantage")
 ```
 
 ---
-
 
