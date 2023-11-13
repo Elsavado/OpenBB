@@ -1,0 +1,2 @@
+""" Test the ECB provider."""
+
