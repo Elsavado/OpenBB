@@ -43,3 +43,4 @@ import HeadTitle from '@site/src/components/General/HeadTitle.tsx';
 6. Collaboration:
    - Engage actively with the OpenBB development team to ensure that your contributions align with the platform's roadmap and standards.
    - Welcome feedback and be open to making revisions based on reviews and suggestions from the community.
+
