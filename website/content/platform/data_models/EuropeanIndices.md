@@ -21,7 +21,7 @@ import TabItem from '@theme/TabItem';
 ### Import Statement
 
 ```python
-from openbb_provider.standard_models.european_indices import (
+from openbb_core.provider.standard_models.european_indices import (
 EuropeanIndicesData,
 EuropeanIndicesQueryParams,
 )
@@ -77,5 +77,4 @@ EuropeanIndicesQueryParams,
 </TabItem>
 
 </Tabs>
-
 

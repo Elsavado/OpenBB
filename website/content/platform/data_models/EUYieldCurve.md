@@ -21,7 +21,7 @@ import TabItem from '@theme/TabItem';
 ### Import Statement
 
 ```python
-from openbb_provider.standard_models.eu_yield_curve import (
+from openbb_core.provider.standard_models.eu_yield_curve import (
 EUYieldCurveData,
 EUYieldCurveQueryParams,
 )
@@ -63,5 +63,4 @@ EUYieldCurveQueryParams,
 </TabItem>
 
 </Tabs>
-
 

@@ -21,7 +21,7 @@ import TabItem from '@theme/TabItem';
 ### Import Statement
 
 ```python
-from openbb_provider.standard_models.equity_quote import (
+from openbb_core.provider.standard_models.equity_quote import (
 EquityQuoteData,
 EquityQuoteQueryParams,
 )
@@ -121,5 +121,4 @@ EquityQuoteQueryParams,
 </TabItem>
 
 </Tabs>
-
 
