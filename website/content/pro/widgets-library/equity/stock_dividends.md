@@ -21,6 +21,6 @@ import HeadTitle from '@site/src/components/General/HeadTitle.tsx';
 
 History of stock dividends.
 
-Source: fmp
+**Source:** fmp
 
 

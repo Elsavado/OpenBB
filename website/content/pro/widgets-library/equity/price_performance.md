@@ -21,6 +21,6 @@ import HeadTitle from '@site/src/components/General/HeadTitle.tsx';
 
 Show price performance for a certain ticker.
 
-Source: intrinio
+**Source:** intrinio
 
 

@@ -21,6 +21,6 @@ import HeadTitle from '@site/src/components/General/HeadTitle.tsx';
 
 Revenue Per Geography Quarterly and Annual.
 
-Source: fmp
+**Source:** fmp
 
 

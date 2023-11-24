@@ -21,6 +21,6 @@ import HeadTitle from '@site/src/components/General/HeadTitle.tsx';
 
 Show financial ratios for a certain ticker.
 
-Source: fmp
+**Source:** fmp
 
 

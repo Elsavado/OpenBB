@@ -21,6 +21,6 @@ import HeadTitle from '@site/src/components/General/HeadTitle.tsx';
 
 Show share statistics for a certain ticker.
 
-Source: fmp
+**Source:** fmp
 
 

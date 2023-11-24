@@ -21,6 +21,6 @@ import HeadTitle from '@site/src/components/General/HeadTitle.tsx';
 
 Compare multiple tickers.
 
-Source: fmp
+**Source:** fmp
 
 

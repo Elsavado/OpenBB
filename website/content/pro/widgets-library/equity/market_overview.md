@@ -21,6 +21,6 @@ import HeadTitle from '@site/src/components/General/HeadTitle.tsx';
 
 Show market overview (SP500, Nasdaq, Gold, ...).
 
-Source: fmp
+**Source:** fmp
 
 

@@ -21,6 +21,6 @@ import HeadTitle from '@site/src/components/General/HeadTitle.tsx';
 
 Cash Flow Statement for a certain ticker Quarterly and Annual.
 
-Source: intrinio
+**Source:** intrinio
 
 
