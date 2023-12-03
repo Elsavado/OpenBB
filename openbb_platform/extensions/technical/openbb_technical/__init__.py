@@ -1,0 +1,2 @@
+"""OpenBB Technical Analysis Extension."""
+

@@ -1,0 +1,2 @@
+"""OpenBB Provider Abstract Class."""
+

@@ -1,0 +1,2 @@
+"""OpenBB ETF Extension."""
+

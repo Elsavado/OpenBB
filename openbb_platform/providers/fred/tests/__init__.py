@@ -1,0 +1,2 @@
+""" The FRED provider tests."""
+

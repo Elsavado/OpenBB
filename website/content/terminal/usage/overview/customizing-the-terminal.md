@@ -17,7 +17,7 @@ import HeadTitle from '@site/src/components/General/HeadTitle.tsx';
 
 <HeadTitle title="Customization - Overview - Usage | OpenBB Terminal Docs" />
 The OpenBB Terminal contains two menus for altering the behaviour and presentation of the Terminal, Settings and Feature Flags, both of which are accessed from the main menu.
-
+<br/>
 
 
 ## Settings Menu
@@ -43,11 +43,11 @@ The `/settings` menu provides methods for customizing the look of the Terminal.
 Set charts and tables styles as light or dark mode.
 
 ```console
-(🦋) /settings/ $ table -s light
+/settings/table -s light
 ```
 
 ```console
-(🦋) /settings/ $ chart -s dark
+/settings/chart -s dark
 ```
 
 ### Timezone example
@@ -55,7 +55,7 @@ Set charts and tables styles as light or dark mode.
 Set the local timezone for the Terminal
 
 ```console
-(🦋) /settings/ $ tz Africa/Johannesburg
+/settings/tz Africa/Johannesburg
 ```
 
 ## Feature Flags Menu
@@ -81,63 +81,38 @@ The `/featflags` menu provides methods for altering the behaviour and responses 
 When it is off, the Terminal displays all tables directly on the screen instead of opening a window.
 
 ```console
-(🦋) /stocks/ $ quote spy
-
-                    SPY Quote
-┏━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┓
-┃ Info                  ┃ Value                  ┃
-┡━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━┩
-│ Symbol                │ SPY                    │
-├───────────────────────┼────────────────────────┤
-│ Name                  │ SPDR S&P 500 ETF Trust │
-├───────────────────────┼────────────────────────┤
-│ Price                 │ 412.43                 │
-├───────────────────────┼────────────────────────┤
-│ Changes percentage    │ 0.06                   │
-├───────────────────────┼────────────────────────┤
-│ Change                │ 0.23                   │
-├───────────────────────┼────────────────────────┤
-│ Day low               │ 410.60                 │
-├───────────────────────┼────────────────────────┤
-│ Day high              │ 413.06                 │
-├───────────────────────┼────────────────────────┤
-│ Year high             │ 431.73                 │
-├───────────────────────┼────────────────────────┤
-│ Year low              │ 348.11                 │
-├───────────────────────┼────────────────────────┤
-│ Market cap            │ 378.521 B              │
-├───────────────────────┼────────────────────────┤
-│ Price avg50           │ 402.47                 │
-├───────────────────────┼────────────────────────┤
-│ Price avg200          │ 394.88                 │
-├───────────────────────┼────────────────────────┤
-│ Exchange              │ AMEX                   │
-├───────────────────────┼────────────────────────┤
-│ Volume                │ 44.621 M               │
-├───────────────────────┼────────────────────────┤
-│ Avg volume            │ 89774263               │
-├───────────────────────┼────────────────────────┤
-│ Open                  │ 411.99                 │
-├───────────────────────┼────────────────────────┤
-│ Previous close        │ 412.20                 │
-├───────────────────────┼────────────────────────┤
-│ Eps                   │ 19.85                  │
-├───────────────────────┼────────────────────────┤
-│ Pe                    │ 20.78                  │
-├───────────────────────┼────────────────────────┤
-│ Earnings announcement │ 2017-11-29 17:00:00    │
-├───────────────────────┼────────────────────────┤
-│ Shares outstanding    │ 917.782 M              │
-├───────────────────────┼────────────────────────┤
-│ Timestamp             │ 2023-04-24 12:34:22    │
-└───────────────────────┴────────────────────────┘
+/stocks/quote spy
 ```
 
-### Overwrite example
+|                    | SPY   |
+|:-------------------|:----------------------------|
+| day_low            | 434.87                      |
+| day_high           | 438.09                      |
+| symbol             | SPY                         |
+| name               | SPDR S&P 500 ETF Trust      |
+| price              | 437.25                      |
+| changes_percentage | 0.0732                      |
+| change             | 0.32                        |
+| year_high          | 459.44                      |
+| year_low           | 373.61                      |
+| market_cap         | 401300183873.0              |
+| price_avg50        | 433.4872                    |
+| price_avg200       | 424                         |
+| volume             | 56366265                    |
+| avg_volume         | 83194937                    |
+| exchange           | AMEX                        |
+| open               | 437.55                      |
+| previous_close     | 436.93                      |
+| eps                | 19.851322                   |
+| pe                 | 22.03                       |
+| shares_outstanding | 917782010                   |
+| date               | 2023-11-08 21:00  |
+
+### Overwrite
 
 Enable this feature flag to remove the prompt when exporting a file with the same name. This will only overwrite an existing `XLSX` file if the `--sheet-name` is not defined.
 
-### Exit help example
+### Exithelp
 
-Enabling this prints the parent menu on the screen when going back from a sub-menu.
+Enabling this prints the parent menu on the screen when navigating back from a sub-menu.
 
