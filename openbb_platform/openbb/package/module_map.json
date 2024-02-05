@@ -1,5 +1,6 @@
 {
     "__extensions__": "",
+    "commodity": "/commodity",
     "crypto": "/crypto",
     "crypto_price": "/crypto/price",
     "crypto_price_historical": "/crypto/price/historical",
@@ -145,3 +146,4 @@
     "regulators_sec_sic_search": "/regulators/sec/sic_search",
     "regulators_sec_symbol_map": "/regulators/sec/symbol_map"
 }
+
