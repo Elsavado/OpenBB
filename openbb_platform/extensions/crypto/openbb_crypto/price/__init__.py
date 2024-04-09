@@ -1,1 +1,2 @@
+"""OpenBB Crypto Price Router."""
 

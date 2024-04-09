@@ -1,1 +1,2 @@
+"""Intrinio provider."""
 

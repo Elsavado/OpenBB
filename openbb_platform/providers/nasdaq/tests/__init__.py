@@ -1,1 +1,2 @@
+"""NASDAQ provider tests."""
 
