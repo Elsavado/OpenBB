@@ -38,3 +38,10 @@ def test_coverage_commands(coverage):
     assert command_coverage
     assert isinstance(command_coverage, dict)
 
+
+def test_coverage_reference(coverage):
+    """Test coverage reference."""
+    reference = coverage.reference
+    assert reference
+    assert isinstance(reference, dict)
+
