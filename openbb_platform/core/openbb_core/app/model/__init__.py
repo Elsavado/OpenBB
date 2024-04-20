@@ -1,1 +1,2 @@
+"""OpenBB Core App Model."""
 

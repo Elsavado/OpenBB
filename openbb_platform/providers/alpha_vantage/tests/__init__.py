@@ -1,1 +1,2 @@
+"""Alpha Vantage tests."""
 

@@ -1,1 +1,2 @@
+"""YFinance provider."""
 

@@ -1,1 +1,2 @@
+"""OpenBB Econometrics Extension."""
 

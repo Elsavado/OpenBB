@@ -1,1 +1,2 @@
+"""Finviz provider tests."""
 

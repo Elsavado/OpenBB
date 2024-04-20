@@ -1,1 +1,2 @@
+"""OpenBB Charting core configuration."""
 

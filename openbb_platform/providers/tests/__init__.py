@@ -1,1 +1,2 @@
+"""OpenBB Provider tests."""
 

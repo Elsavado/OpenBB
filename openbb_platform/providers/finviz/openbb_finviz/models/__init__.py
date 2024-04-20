@@ -1,1 +1,2 @@
+"""Finviz Provider models."""
 

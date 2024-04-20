@@ -1,1 +1,2 @@
+"""Plotly TA core package."""
 

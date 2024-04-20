@@ -1,1 +1,2 @@
+"""OpenBB Trading Economics Provider."""
 
