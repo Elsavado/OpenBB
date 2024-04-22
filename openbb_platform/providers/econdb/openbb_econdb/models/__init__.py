@@ -1,0 +1,2 @@
+"""EconDB Models."""
+
