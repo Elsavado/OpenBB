@@ -1,0 +1,2 @@
+"""Core config init."""
+
