@@ -117,3 +117,7 @@ class Credentials(_Credentials):  # type: ignore
             )
         )
 
+    def update(self, incoming: "Credentials"):
+        """Update current credentials."""
+        self.__dict__.update(incoming.model_dump(exclude_none=True))
+
