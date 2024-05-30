@@ -24,7 +24,7 @@ from pandas import read_csv
 from pydantic import Field, field_validator
 
 countries = tuple(CODE_TO_COUNTRY_RGDP.values()) + ("all",)
-CountriesList = list(countries)  # type: ignore
+CountriesList = sorted(list(countries))  # type: ignore
 frequency_dict = {
     "monthly": "M",
     "quarter": "Q",
@@ -121,7 +121,7 @@ class OECDSharePriceIndexFetcher(
             + "&dimensionAtObservation=TIME_PERIOD&detail=dataonly"
         )
         headers = {"Accept": "application/vnd.sdmx.data+csv; charset=utf-8"}
-        response = make_request(url, headers=headers)
+        response = make_request(url, headers=headers, timeout=20)
         if response.status_code != 200:
             raise Exception(f"Error: {response.status_code}")
         df = read_csv(StringIO(response.text)).get(
