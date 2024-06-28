@@ -88,3 +88,4 @@
 
 1. Bump `openbb` dependency on `cli/pyproject.toml` to the latest version.
 2. Run `poetry publish --build` from `cli`
+
