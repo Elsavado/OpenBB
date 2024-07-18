@@ -81,16 +81,16 @@ class EconDbGdpNominalQueryParams(GdpNominalQueryParams):
 class EconDbGdpNominalData(GdpNominalData):
     """EconDB GDP Nominal Data."""
 
-    real_growth_qoq: float = Field(
-        description="Real GDP growth rate quarter over quarter.",
+    nominal_growth_qoq: float = Field(
+        description="Nominal GDP growth rate quarter over quarter.",
         json_schema_extra={"x-unit_measurement": "percent", "x-frontend_multiply": 100},
     )
-    real_growth_yoy: float = Field(
-        description="Real GDP growth rate year over year.",
+    nominal_growth_yoy: float = Field(
+        description="Nominal GDP growth rate year over year.",
         json_schema_extra={"x-unit_measurement": "percent", "x-frontend_multiply": 100},
     )
     value: Union[int, float] = Field(
-        description="GDP value for the country and date.",
+        description="Nominal GDP value for the country and date.",
         json_schema_extra={"x-unit_measurement": "currency"},
     )
 
@@ -120,23 +120,32 @@ class EconDbGdpNominalFetcher(
         # pylint: disable=import-outside-toplevel
         import asyncio  # noqa
         from pandas import DataFrame, concat
-        from openbb_econdb.utils.helpers import get_context, parse_context
+        from openbb_econdb.utils.helpers import get_context, parse_context, COUNTRY_MAP
 
         country = query.country.split(",")
         results: List = []
 
         async def get_one_country(_country):
             """Get the GDP data for one country."""
-            _country = _country.upper()
+            _country = (
+                _country.upper()
+                if len(_country) == 2
+                else COUNTRY_MAP[_country.lower()]
+            )
             final_df = DataFrame()
             gdp_response, gdp_qoq_response, gdp_yoy_response = await asyncio.gather(
-                get_context("GDP", _country, "TUSD", query.use_cache),
-                get_context("RGDP", _country, "TPOP", query.use_cache),
-                get_context("RGDP", _country, "TOYA", query.use_cache),
+                get_context(
+                    "GDP",
+                    _country,
+                    None if _country == "US" else "TUSD",
+                    query.use_cache,
+                ),
+                get_context("GDP", _country, "TPOP", query.use_cache),
+                get_context("GDP", _country, "TOYA", query.use_cache),
             )
             gdp = parse_context(gdp_response, latest=False).rename(columns={"GDP": "value"})  # type: ignore
-            gdp_qoq = parse_context(gdp_qoq_response, latest=False).rename(columns={"RGDP": "real_growth_qoq"})  # type: ignore
-            gdp_yoy = parse_context(gdp_yoy_response, latest=False).rename(columns={"RGDP": "real_growth_yoy"})  # type: ignore
+            gdp_qoq = parse_context(gdp_qoq_response, latest=False).rename(columns={"GDP": "nominal_growth_qoq"})  # type: ignore
+            gdp_yoy = parse_context(gdp_yoy_response, latest=False).rename(columns={"GDP": "nominal_growth_yoy"})  # type: ignore
             gdp = (
                 gdp.set_index("Country", append=True)
                 if "Country" in gdp.columns
@@ -165,7 +174,7 @@ class EconDbGdpNominalFetcher(
                     .to_dict(orient="records")
                 )
 
-        chunks = [country[i : i + 5] for i in range(0, len(country), 5)]
+        chunks = [country[i : i + 6] for i in range(0, len(country), 6)]
         for chunk in chunks:
             await asyncio.gather(*[get_one_country(c) for c in chunk])
 
@@ -199,8 +208,8 @@ class EconDbGdpNominalFetcher(
         df = df.set_index(["date", "country"])  # type: ignore
         df = df.dropna()
         df["value"] = (df["value"] * 1_000_000_000).astype("int64")
-        df["real_growth_qoq"] = df["real_growth_qoq"] / 100
-        df["real_growth_yoy"] = df["real_growth_yoy"] / 100
+        df["nominal_growth_qoq"] = df["nominal_growth_qoq"] / 100
+        df["nominal_growth_yoy"] = df["nominal_growth_yoy"] / 100
         df = df.reset_index()
         df = df.sort_values(by=["date", "value"], ascending=[True, False])
 
