@@ -1,0 +1,2 @@
+"""BLS Provider Static Assets."""
+
