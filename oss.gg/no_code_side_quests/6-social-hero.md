@@ -32,3 +32,5 @@ Your turn 👇
 Link to the post : https://x.com/12a_5615909/status/1848097312087970158
 ---
 
+» 19-October-2024 by Harsh Raj
+» Link to the post: https://www.linkedin.com/posts/harshraj1512_opensource-financetool-investmentresearch-activity-7253401682892447744-sxQF?utm_source=share&utm_medium=member_desktop
