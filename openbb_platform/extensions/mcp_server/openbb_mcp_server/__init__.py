@@ -1,0 +1,2 @@
+"""OpenBB MCP Server package."""
+
