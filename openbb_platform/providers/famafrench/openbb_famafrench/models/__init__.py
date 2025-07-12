@@ -1,0 +1,2 @@
+"""OpenBB Fama-French Models."""
+
