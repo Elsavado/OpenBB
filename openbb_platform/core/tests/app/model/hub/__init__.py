@@ -1,2 +1,0 @@
-"""OpenBB Platform Core tests."""
-
