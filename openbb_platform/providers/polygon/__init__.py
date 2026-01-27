@@ -1,2 +1,0 @@
-"""Polygon Provider init."""
-

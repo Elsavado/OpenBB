@@ -1,2 +1,0 @@
-"""OpenBB Polygon utils."""
-
