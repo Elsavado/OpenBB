@@ -1,0 +1,2 @@
+"""Bundled MCP skill prompts."""
+
