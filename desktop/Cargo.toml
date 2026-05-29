@@ -7,5 +7,5 @@ members = [
 ]
 
 [workspace.dependencies]
-openssl = "^0.10.78"
+openssl = "^0.10.80"
 
