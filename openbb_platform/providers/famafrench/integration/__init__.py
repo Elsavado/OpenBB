@@ -1,0 +1,2 @@
+"""openbb-famafrench integration tests."""
+

@@ -1,0 +1,2 @@
+"""OpenBB EIA provider assets."""
+

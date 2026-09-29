@@ -8,3 +8,11 @@ def test_preferences():
     preferences = Preferences()
     assert isinstance(preferences, Preferences)
 
+
+def test_preferences_repr():
+    """Test __repr__ returns a formatted string."""
+    preferences = Preferences()
+    result = repr(preferences)
+    assert "Preferences" in result
+    assert "chart_style" in result
+

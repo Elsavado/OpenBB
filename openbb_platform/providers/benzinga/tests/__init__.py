@@ -1,2 +1,0 @@
-"""Test Benzinga fetchers."""
-

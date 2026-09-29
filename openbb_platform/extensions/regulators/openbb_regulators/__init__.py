@@ -1,2 +1,0 @@
-"""OpenBB Regulators Extension."""
-

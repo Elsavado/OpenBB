@@ -1,2 +1,0 @@
-"""The Congress.gov provider."""
-

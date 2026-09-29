@@ -1,0 +1,2 @@
+"""EIA Coal models."""
+

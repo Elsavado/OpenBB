@@ -1,2 +1,0 @@
-"""Seeking Alpha provider tests."""
-

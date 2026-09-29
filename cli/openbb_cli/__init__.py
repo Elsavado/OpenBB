@@ -1,2 +1,2 @@
-"""Package init"""
+"""Package init."""
 

@@ -1,2 +1,0 @@
-"""FMP Data Integration."""
-

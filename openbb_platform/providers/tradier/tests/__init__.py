@@ -1,2 +1,0 @@
-"""Tradier provider tests."""
-

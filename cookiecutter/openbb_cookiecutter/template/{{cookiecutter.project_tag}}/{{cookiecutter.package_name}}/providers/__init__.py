@@ -1,2 +1,2 @@
-"""Providers Module"""
+"""Providers module."""
 

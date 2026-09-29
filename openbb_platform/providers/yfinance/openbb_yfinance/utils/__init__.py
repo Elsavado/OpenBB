@@ -1,2 +1,0 @@
-"""Yahoo Finance utils directory."""
-

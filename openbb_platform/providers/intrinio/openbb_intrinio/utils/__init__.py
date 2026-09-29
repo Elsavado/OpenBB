@@ -1,2 +1,0 @@
-"""Intrinio utils directory."""
-

@@ -1,1 +1,2 @@
+"""Argparse translator package."""
 

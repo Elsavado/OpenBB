@@ -1,2 +1,0 @@
-"""Multpl Provider Extension."""
-

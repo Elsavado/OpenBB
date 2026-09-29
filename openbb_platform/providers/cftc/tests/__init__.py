@@ -1,2 +1,1 @@
-"""CFTC Provider Fetcher Tests."""
 
