@@ -2,7 +2,7 @@
 name = "openbb-government-us"
 version = "1.6.1"
 description = "US Government Data Extension for OpenBB"
-authors = ["OpenBB <hello@openbb.co>"]
+authors = ["OpenBB <support@irtranscripts.com>"]
 license = "AGPL-3.0-only"
 readme = "README.md"
 packages = [{ include = "openbb_government_us" }]

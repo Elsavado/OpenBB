@@ -2,7 +2,7 @@
 name = "openbb-federal-reserve"
 version = "1.6.2"
 description = "US Federal Reserve Data Extension for OpenBB"
-authors = ["OpenBB <hello@openbb.co>"]
+authors = ["OpenBB <support@irtranscripts.com>"]
 license = "AGPL-3.0-only"
 readme = "README.md"
 packages = [{ include = "openbb_federal_reserve" }]

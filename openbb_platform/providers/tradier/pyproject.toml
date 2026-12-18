@@ -2,7 +2,7 @@
 name = "openbb-tradier"
 version = "1.5.1"
 description = "Tradier Provider Extension for the OpenBB Platform"
-authors = ["OpenBB <hello@openbb.co>"]
+authors = ["OpenBB <support@irtranscripts.com>"]
 license = "AGPL-3.0-only"
 readme = "README.md"
 packages = [{ include = "openbb_tradier" }]

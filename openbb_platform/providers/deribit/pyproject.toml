@@ -2,7 +2,7 @@
 name = "openbb-deribit"
 version = "1.2.1"
 description = "Deribit is a crypto-native derivatives exchange."
-authors = ["OpenBB Team <hello@openbb.co>"]
+authors = ["OpenBB Team <support@irtranscripts.com>"]
 license = "AGPL-3.0-only"
 readme = "README.md"
 packages = [{ include = "openbb_deribit" }]

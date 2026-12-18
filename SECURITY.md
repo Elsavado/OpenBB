@@ -7,7 +7,7 @@ Please feel free to draft a
 and we will work with you to disclose and/or resolve the issue responsibly.
 
 If this doesn't seem like the right approach or there are questions, please feel
-free to reach out to <support@openbb.co>
+free to reach out to <support@irtranscripts.com>
 
 Thank you.
 

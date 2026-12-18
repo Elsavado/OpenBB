@@ -2,7 +2,7 @@
 name = "openbb-cli"
 version = "1.4.2"
 description = "Investment Research for Everyone, Anywhere."
-authors = ["OpenBB <hello@openbb.co>"]
+authors = ["OpenBB <support@irtranscripts.com>"]
 packages = [{ include = "openbb_cli" }]
 license = "AGPL-3.0-only"
 readme = "README.md"

@@ -2,7 +2,7 @@
 name = "openbb-yfinance"
 version = "1.6.3"
 description = "yfinance extension for OpenBB"
-authors = ["OpenBB Team <hello@openbb.co>"]
+authors = ["OpenBB Team <support@irtranscripts.com>"]
 license = "AGPL-3.0-only"
 readme = "README.md"
 packages = [{ include = "openbb_yfinance" }]

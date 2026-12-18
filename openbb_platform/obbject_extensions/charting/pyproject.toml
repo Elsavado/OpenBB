@@ -2,7 +2,7 @@
 name = "openbb-charting"
 version = "3.0.0"
 description = "Charting extension for OpenBB"
-authors = ["OpenBB Team <hello@openbb.co>"]
+authors = ["OpenBB Team <support@irtranscripts.com>"]
 license = "AGPL-3.0-only"
 readme = "README.md"
 packages = [{ include = "openbb_charting" }]

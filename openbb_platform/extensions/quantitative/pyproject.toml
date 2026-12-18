@@ -2,7 +2,7 @@
 name = "openbb-quantitative"
 version = "1.6.2"
 description = "Quantitative Analysis extension for OpenBB"
-authors = ["OpenBB Team <hello@openbb.co>"]
+authors = ["OpenBB Team <support@irtranscripts.com>"]
 license = "AGPL-3.0-only"
 readme = "README.md"
 packages = [{ include = "openbb_quantitative" }]

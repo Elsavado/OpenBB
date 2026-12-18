@@ -2,7 +2,7 @@
 name = "openbb-mcp-server"
 version = "1.4.1"
 description = "OpenBB Platform MCP Server"
-authors = ["OpenBB <hello@openbb.co>"]
+authors = ["OpenBB <support@irtranscripts.com>"]
 license = "AGPL-3.0-only"
 readme = "README.md"
 homepage = "https://openbb.co"

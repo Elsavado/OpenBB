@@ -2,7 +2,7 @@
 name = "openbb-wsj"
 version = "1.6.1"
 description = "wsj extension for OpenBB"
-authors = ["OpenBB Team <hello@openbb.co>"]
+authors = ["OpenBB Team <support@irtranscripts.com>"]
 license = "AGPL-3.0-only"
 readme = "README.md"
 packages = [{ include = "openbb_wsj" }]
